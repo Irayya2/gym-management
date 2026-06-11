@@ -1,6 +1,7 @@
 import { StatCard, Card, Badge, DataTable } from '@/components/ui';
 import { Building2, CreditCard, DollarSign, Activity, TrendingUp, ArrowUpRight } from 'lucide-react';
 import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, BarChart, Bar } from 'recharts';
+import { getStoredUser } from '@/utils/auth';
 
 const revenueData = [
   { month: 'Jul', revenue: 32000 }, { month: 'Aug', revenue: 36000 }, { month: 'Sep', revenue: 39000 },
@@ -31,11 +32,14 @@ const gymColumns = [
 ];
 
 export default function SuperAdminDashboard() {
+  const user = getStoredUser();
+  const firstName = (user?.name || 'Admin').split(' ')[0];
+
   return (
     <div className="space-y-6 animate-fade-in">
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Platform Overview</h1>
-        <p className="text-sm text-[var(--text-secondary)]">Welcome back! Here's what's happening across the platform.</p>
+        <p className="text-sm text-[var(--text-secondary)]">Welcome back, {firstName}! Here's what's happening across the platform.</p>
       </div>
 
       {/* Stats */}
@@ -62,15 +66,15 @@ export default function SuperAdminDashboard() {
             <AreaChart data={revenueData}>
               <defs>
                 <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0}/>
+                  <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.3} />
+                  <stop offset="95%" stopColor="#06b6d4" stopOpacity={0} />
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
               <XAxis dataKey="month" stroke="var(--text-tertiary)" fontSize={12} />
-              <YAxis stroke="var(--text-tertiary)" fontSize={12} tickFormatter={v => `$${v/1000}k`} />
+              <YAxis stroke="var(--text-tertiary)" fontSize={12} tickFormatter={v => `$${v / 1000}k`} />
               <Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} />
-              <Area type="monotone" dataKey="revenue" stroke="#f97316" fillOpacity={1} fill="url(#colorRevenue)" strokeWidth={2} />
+              <Area type="monotone" dataKey="revenue" stroke="#06b6d4" fillOpacity={1} fill="url(#colorRevenue)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </Card>
@@ -91,7 +95,7 @@ export default function SuperAdminDashboard() {
               <XAxis dataKey="month" stroke="var(--text-tertiary)" fontSize={12} />
               <YAxis stroke="var(--text-tertiary)" fontSize={12} />
               <Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} />
-              <Bar dataKey="gyms" fill="#a855f7" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="gyms" fill="#6366f1" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </Card>

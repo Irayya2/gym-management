@@ -4,7 +4,7 @@ import { clsx } from 'clsx';
 // ─── Button ─────────────────────────────────────────
 interface ButtonProps {
   children: ReactNode;
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'blue';
   size?: 'sm' | 'md' | 'lg';
   className?: string;
   onClick?: () => void;
@@ -31,6 +31,7 @@ export function Button({ children, variant = 'primary', size = 'md', className, 
         variant === 'outline' && 'border border-[var(--border-color)] text-[var(--text-primary)] hover:bg-[var(--hover-bg)]',
         variant === 'ghost' && 'text-[var(--text-secondary)] hover:bg-[var(--hover-bg)] hover:text-[var(--text-primary)]',
         variant === 'danger' && 'bg-danger-500 text-white hover:opacity-90',
+        variant === 'blue' && 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg shadow-blue-500/25',
         className
       )}
     >

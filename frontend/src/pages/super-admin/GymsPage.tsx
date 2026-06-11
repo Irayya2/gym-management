@@ -38,7 +38,7 @@ export default function GymsPage() {
     { key: 'actions', header: 'Actions', render: (item: Record<string, unknown>) => (
       <div className="flex gap-1">
         <button onClick={(e) => { e.stopPropagation(); setSelectedGym(item as typeof gymsData[0]); setDetailOpen(true); }} className="p-1.5 rounded hover:bg-[var(--hover-bg)] text-[var(--text-tertiary)] hover:text-[var(--text-primary)] cursor-pointer"><Eye size={16} /></button>
-        <button className="p-1.5 rounded hover:bg-[var(--hover-bg)] text-[var(--text-tertiary)] hover:text-green-500 cursor-pointer"><CheckCircle size={16} /></button>
+        <button className="p-1.5 rounded hover:bg-[var(--hover-bg)] text-[var(--text-tertiary)] hover:text-emerald-500 cursor-pointer"><CheckCircle size={16} /></button>
         <button className="p-1.5 rounded hover:bg-[var(--hover-bg)] text-[var(--text-tertiary)] hover:text-red-500 cursor-pointer"><Ban size={16} /></button>
       </div>
     )},
@@ -58,8 +58,8 @@ export default function GymsPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { label: 'Total Gyms', value: '456', color: 'text-primary-500' },
-          { label: 'Active', value: '398', color: 'text-green-500' },
-          { label: 'On Trial', value: '42', color: 'text-yellow-500' },
+          { label: 'Active', value: '398', color: 'text-emerald-500' },
+          { label: 'On Trial', value: '42', color: 'text-amber-500' },
           { label: 'Suspended', value: '16', color: 'text-red-500' },
         ].map(s => (
           <Card key={s.label} className="text-center py-4">

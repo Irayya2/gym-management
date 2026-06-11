@@ -36,19 +36,18 @@ export default function PublicLayout() {
   return (
     <div className="min-h-screen flex flex-col">
       {/* ── Navbar ─────────────────────────────────── */}
-      <nav className={`sticky top-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? 'glass-nav border-b border-[var(--border-color)] shadow-lg shadow-black/5'
-          : 'bg-transparent border-b border-transparent'
-      }`}>
+      <nav className={`sticky top-0 z-50 transition-all duration-300 ${scrolled
+        ? 'glass-nav border-b border-[var(--border-color)] shadow-lg shadow-black/5'
+        : 'bg-transparent border-b border-transparent'
+        }`}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16 lg:h-18">
             {/* Logo */}
             <Link to="/" className="flex items-center gap-2.5 group">
-              <div className="w-9 h-9 gradient-primary rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-primary-500/20">
-                <Dumbbell size={18} className="text-white" />
+              <div className="w-9 h-9 bg-white rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-black/20">
+                <Dumbbell size={18} className="text-black" />
               </div>
-              <span className="text-xl font-extrabold gradient-text tracking-tight">BICEPS</span>
+              <span className="text-xl font-extrabold text-white tracking-tight">BICEPS</span>
             </Link>
 
             {/* Desktop Nav */}
@@ -57,11 +56,10 @@ export default function PublicLayout() {
                 <Link
                   key={link.to}
                   to={link.to}
-                  className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
-                    location.pathname === link.to
-                      ? 'text-primary-500 bg-primary-500/10'
-                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--hover-bg)]'
-                  }`}
+                  className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${location.pathname === link.to
+                    ? 'text-primary-500 bg-primary-500/10'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--hover-bg)]'
+                    }`}
                 >
                   {link.label}
                 </Link>
@@ -105,20 +103,18 @@ export default function PublicLayout() {
 
         {/* Mobile Menu */}
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 ${
-            mobileOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
-          }`}
+          className={`lg:hidden overflow-hidden transition-all duration-300 ${mobileOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
+            }`}
         >
           <div className="border-t border-[var(--border-color)] bg-[var(--bg-primary)] px-4 py-4 space-y-1">
             {navLinks.map(link => (
               <Link
                 key={link.to}
                 to={link.to}
-                className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${
-                  location.pathname === link.to
-                    ? 'text-primary-500 bg-primary-500/10'
-                    : 'text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]'
-                }`}
+                className={`block px-4 py-3 rounded-xl text-sm font-medium transition-colors ${location.pathname === link.to
+                  ? 'text-primary-500 bg-primary-500/10'
+                  : 'text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]'
+                  }`}
               >
                 {link.label}
               </Link>
@@ -142,11 +138,11 @@ export default function PublicLayout() {
           <div className="grid grid-cols-2 md:grid-cols-12 gap-8">
             {/* Brand */}
             <div className="col-span-2 md:col-span-4">
-              <Link to="/" className="flex items-center gap-2.5 mb-4">
-                <div className="w-8 h-8 gradient-primary rounded-xl flex items-center justify-center shadow-lg shadow-primary-500/20">
-                  <Dumbbell size={16} className="text-white" />
+              <Link to="/" className="flex items-center gap-2.5 mb-4 group">
+                <div className="w-8 h-8 bg-white rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform shadow-lg shadow-black/20">
+                  <Dumbbell size={16} className="text-black" />
                 </div>
-                <span className="text-lg font-extrabold gradient-text">BICEPS</span>
+                <span className="text-lg font-extrabold text-white">BICEPS</span>
               </Link>
               <p className="text-sm text-[var(--text-tertiary)] leading-relaxed max-w-xs">
                 The all-in-one gym management platform built for modern fitness businesses that demand excellence.
@@ -163,7 +159,7 @@ export default function PublicLayout() {
 
             {/* Links */}
             <div className="md:col-span-2">
-              <h4 className="font-bold text-sm text-white mb-4">Product</h4>
+              <h4 className="font-bold text-sm text-[var(--text-primary)] mb-4">Product</h4>
               <div className="space-y-3">
                 {[
                   { label: 'Services', to: '/features' },
@@ -176,7 +172,7 @@ export default function PublicLayout() {
             </div>
 
             <div className="md:col-span-2">
-              <h4 className="font-bold text-sm text-white mb-4">Company</h4>
+              <h4 className="font-bold text-sm text-[var(--text-primary)] mb-4">Company</h4>
               <div className="space-y-3">
                 {[
                   { label: 'About', to: '/about' },
@@ -190,7 +186,7 @@ export default function PublicLayout() {
             </div>
 
             <div className="md:col-span-2">
-              <h4 className="font-bold text-sm text-white mb-4">Support</h4>
+              <h4 className="font-bold text-sm text-[var(--text-primary)] mb-4">Support</h4>
               <div className="space-y-3">
                 {['Help Center', 'Documentation', 'API Reference', 'Status'].map(l => (
                   <p key={l} className="text-sm text-[var(--text-tertiary)] hover:text-primary-500 cursor-pointer transition-colors">{l}</p>
@@ -199,7 +195,7 @@ export default function PublicLayout() {
             </div>
 
             <div className="md:col-span-2">
-              <h4 className="font-bold text-sm text-white mb-4">Legal</h4>
+              <h4 className="font-bold text-sm text-[var(--text-primary)] mb-4">Legal</h4>
               <div className="space-y-3">
                 {['Privacy Policy', 'Terms of Service', 'Security', 'GDPR'].map(l => (
                   <p key={l} className="text-sm text-[var(--text-tertiary)] hover:text-primary-500 cursor-pointer transition-colors">{l}</p>

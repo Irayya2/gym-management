@@ -3,6 +3,7 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Mail, MapPin, Phone, Clock, ChevronDown, Send, MessageSquare } from 'lucide-react';
 import { useState } from 'react';
 import heroImage2 from '@/components/ui/image2.png';
+import HeroImageCarousel from '@/components/ui/HeroImageCarousel';
 
 const faqs = [
   { q: 'How does the free trial work?', a: 'Start with a 14-day free trial on any plan. No credit card required. Access all features and decide if BICEPS is right for your gym.' },
@@ -14,9 +15,9 @@ const faqs = [
 ];
 
 const contactInfo = [
-  { icon: <Mail size={20} />, title: 'Email Us', info: 'support@biceps.io', sub: 'We reply within 24 hours', color: 'from-primary-500/20 to-primary-500/5' },
-  { icon: <Phone size={20} />, title: 'Call Us', info: '+1 (555) 123-4567', sub: 'Mon-Fri, 9am-6pm EST', color: 'from-accent-500/20 to-accent-500/5' },
-  { icon: <MapPin size={20} />, title: 'Visit Us', info: '123 Fitness Ave, Suite 100', sub: 'San Francisco, CA 94105', color: 'from-neon-500/20 to-neon-500/5' },
+  { icon: <Mail size={20} />, title: 'Email Us', info: 'support@biceps.io', sub: 'We reply within 24 hours', color: 'from-primary-500/20 to-primary-500/5', href: 'mailto:support@biceps.io' },
+  { icon: <Phone size={20} />, title: 'Call Us', info: '+1 (555) 123-4567', sub: 'Mon-Fri, 9am-6pm EST', color: 'from-accent-500/20 to-accent-500/5', href: 'tel:+15551234567' },
+  { icon: <MapPin size={20} />, title: 'Visit Us', info: '123 Fitness Ave, Suite 100', sub: 'San Francisco, CA 94105', color: 'from-neon-500/20 to-neon-500/5', href: 'https://maps.google.com/?q=123+Fitness+Ave,+Suite+100,+San+Francisco,+CA+94105' },
   { icon: <Clock size={20} />, title: 'Business Hours', info: 'Mon - Fri: 9:00 AM - 6:00 PM', sub: 'Weekend: Emergency only', color: 'from-blue-500/20 to-blue-500/5' },
 ];
 
@@ -27,19 +28,13 @@ export default function ContactPage() {
   return (
     <div ref={containerRef}>
       {/* Hero */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroImage2} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-primary-200 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-            <MessageSquare size={14} className="text-primary-500" />
-            <span className="text-sm font-medium text-primary-600">Get in Touch</span>
-          </div>
-          <h1 className="text-4xl lg:text-6xl font-extrabold text-dark-900 mb-6 tracking-tight">
-            We'd Love to <span className="gradient-text">Hear From You</span>
+      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+        <HeroImageCarousel />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-[1.1]" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4)' }}>
+            We'd Love to <span className="text-amber-500">Hear From You</span>
           </h1>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-200 font-medium tracking-wide max-w-2xl mx-auto" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.5)' }}>
             Have questions? Need a demo? Our team is ready to help you transform your gym business.
           </p>
         </div>
@@ -91,7 +86,13 @@ export default function ContactPage() {
                     </div>
                     <div>
                       <h3 className="font-bold text-[var(--text-primary)] text-sm">{item.title}</h3>
-                      <p className="text-sm text-[var(--text-primary)] mt-0.5">{item.info}</p>
+                      {item.href ? (
+                        <a href={item.href} target={item.href.startsWith('http') ? '_blank' : undefined} rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined} className="text-sm text-primary-500 hover:text-primary-400 transition-colors mt-0.5 block font-medium">
+                          {item.info}
+                        </a>
+                      ) : (
+                        <p className="text-sm text-[var(--text-primary)] mt-0.5">{item.info}</p>
+                      )}
                       <p className="text-xs text-[var(--text-tertiary)] mt-0.5">{item.sub}</p>
                     </div>
                   </div>
@@ -141,7 +142,7 @@ export default function ContactPage() {
       <section className="py-24 bg-[var(--bg-secondary)]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="section-heading reveal">
-            <h2 className="text-[var(--text-primary)]">Frequently Asked <span className="gradient-text">Questions</span></h2>
+            <h2 className="text-[var(--text-primary)]">Frequently Asked <span className="text-amber-500">Questions</span></h2>
             <p>Find quick answers to common questions about BICEPS.</p>
           </div>
 

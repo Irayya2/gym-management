@@ -4,6 +4,7 @@ import { Button } from '@/components/ui';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { CheckCircle, X, ArrowRight, Shield, Zap, Star, Crown } from 'lucide-react';
 import heroImage2 from '@/components/ui/image2.png';
+import HeroImageCarousel from '@/components/ui/HeroImageCarousel';
 
 const plans = [
   {
@@ -56,19 +57,13 @@ export default function PricingPage() {
   return (
     <div ref={containerRef}>
       {/* Hero */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroImage2} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-primary-200 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-            <Shield size={14} className="text-primary-500" />
-            <span className="text-sm font-medium text-primary-600">Transparent Pricing</span>
-          </div>
-          <h1 className="text-4xl lg:text-6xl font-extrabold text-dark-900 mb-6 tracking-tight">
-            Choose Your <span className="gradient-text">Perfect Plan</span>
+      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+        <HeroImageCarousel />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 text-center">
+          <h1 className="text-5xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-[1.1]" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4)' }}>
+            Choose Your <span className="text-amber-500">Perfect Plan</span>
           </h1>
-          <p className="text-lg text-dark-600 mb-10 max-w-xl mx-auto">Start free, scale as you grow. No hidden fees, cancel anytime.</p>
+          <p className="text-xl text-slate-200 font-medium tracking-wide mb-10 max-w-xl mx-auto" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.5)' }}>Start free, scale as you grow. No hidden fees, cancel anytime.</p>
 
           {/* Toggle */}
           <div className="inline-flex items-center gap-1 bg-white/80 backdrop-blur-sm border border-[var(--border-color)] rounded-full p-1.5 shadow-sm">
@@ -87,14 +82,14 @@ export default function PricingPage() {
       {/* Pricing Cards */}
       <section className="py-16 -mt-8 relative z-10">
         <div className="max-w-6xl mx-auto px-4">
-          <div className="grid md:grid-cols-3 gap-8 reveal stagger-children">
+          <div className="grid md:grid-cols-3 gap-8 reveal stagger-children items-stretch pt-6">
             {plans.map(plan => (
               <div
                 key={plan.name}
-                className={`premium-card flex flex-col relative ${plan.popular ? '!border-primary-500/40 ring-2 ring-primary-500/20 md:scale-[1.05] md:-my-4 md:py-10' : ''}`}
+                className={`premium-card flex flex-col relative ${plan.popular ? '!border-primary-500/40 ring-2 ring-primary-500/20 md:scale-[1.05] z-10' : ''}`}
               >
                 {plan.popular && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 to-accent-500 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-lg shadow-primary-500/30">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 to-accent-500 text-white text-xs font-bold px-5 py-1.5 rounded-full shadow-lg shadow-primary-500/30 z-20">
                     Best Value
                   </span>
                 )}
@@ -134,7 +129,7 @@ export default function PricingPage() {
                   </div>
 
                   {/* CTA */}
-                  <Link to="/register" className="mt-8">
+                  <Link to="/register" className="mt-auto pt-8">
                     <Button variant={plan.popular ? 'primary' : 'outline'} fullWidth className="gap-2">
                       Start Free Trial <ArrowRight size={16} />
                     </Button>
@@ -158,7 +153,7 @@ export default function PricingPage() {
       <section className="py-20 bg-[var(--bg-secondary)]">
         <div className="max-w-5xl mx-auto px-4">
           <div className="section-heading reveal">
-            <h2 className="text-[var(--text-primary)]">Compare <span className="gradient-text">Plans</span></h2>
+            <h2 className="text-[var(--text-primary)]">Compare <span className="text-amber-500">Plans</span></h2>
             <p>See exactly what's included in each plan to make the best choice for your gym.</p>
           </div>
           <div className="reveal bg-[var(--bg-card)] border border-[var(--border-color)] rounded-2xl overflow-hidden overflow-x-auto">

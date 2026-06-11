@@ -4,7 +4,8 @@ CREATE TABLE IF NOT EXISTS users (
     name TEXT NOT NULL, -- This stores the name of the user and it cannot be empty
     email TEXT UNIQUE NOT NULL, -- This stores the email of the user, it must be unique and cannot be empty
     password_hash TEXT NOT NULL, -- This stores the encrypted password of the user for security purpose
-    role TEXT NOT NULL CHECK(role IN ('SUPER_ADMIN', 'GYM_ADMIN', 'TRAINER', 'STAFF', 'MEMBER')), -- This defines what type of user it is
+    role TEXT NOT NULL CHECK(role IN ('SUPER_ADMIN', 'GYM_ADMIN', 'TRAINER', 'STAFF', 'MEMBER', 'GYM_WORKER', 'BUILDER')), -- This defines what type of user it is
+    status TEXT NOT NULL DEFAULT 'PENDING' CHECK(status IN ('PENDING', 'ACTIVE', 'REJECTED')), -- Approval status controlled by admin
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP -- This stores the time when the user was created
 );
 
@@ -183,5 +184,15 @@ CREATE TABLE IF NOT EXISTS payments (
     payment_type TEXT NOT NULL, -- Type like PLATFORM_SUB, GYM_SUB, ONE_TIME
     status TEXT DEFAULT 'COMPLETED', -- Payment status
     payment_date TIMESTAMP DEFAULT CURRENT_TIMESTAMP, -- Payment time
+    FOREIGN KEY (user_id) REFERENCES users(id)
+);
+
+-- This table stores tokens used for setting up or resetting user passwords
+CREATE TABLE IF NOT EXISTS password_setup_tokens (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL,
+    token TEXT UNIQUE NOT NULL,
+    expires_at DATETIME NOT NULL,
+    used BOOLEAN DEFAULT 0,
     FOREIGN KEY (user_id) REFERENCES users(id)
 );

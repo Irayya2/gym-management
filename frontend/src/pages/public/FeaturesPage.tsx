@@ -8,6 +8,7 @@ import {
   BarChart3, Calendar, CreditCard, ArrowRight, CheckCircle
 } from 'lucide-react';
 import heroImage1 from '@/components/ui/image1.png';
+import HeroImageCarousel from '@/components/ui/HeroImageCarousel';
 
 // ── Service Categories ───────────────────────────────
 const services = [
@@ -81,19 +82,14 @@ export default function FeaturesPage() {
   return (
     <div ref={containerRef}>
       {/* Hero */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroImage1} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-primary-200 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-            <Zap size={14} className="text-primary-500" />
-            <span className="text-sm font-medium text-primary-600">Services & Features</span>
-          </div>
-          <h1 className="text-4xl lg:text-6xl font-extrabold text-dark-900 mb-6 tracking-tight">
-            Premium Services for <span className="gradient-text">Every Goal</span>
+      {/* Hero */}
+      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+        <HeroImageCarousel />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-[1.1]" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4)' }}>
+            Premium Services for <span className="text-amber-500">Every Goal</span>
           </h1>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-200 font-medium tracking-wide max-w-2xl mx-auto" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.5)' }}>
             From strength training to yoga, personal coaching to group classes — everything designed for your fitness journey.
           </p>
         </div>
@@ -103,7 +99,7 @@ export default function FeaturesPage() {
       <section className="py-24 bg-[var(--bg-primary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="section-heading reveal">
-            <h2 className="text-[var(--text-primary)]">Our <span className="gradient-text">Services</span></h2>
+            <h2 className="text-[var(--text-primary)]">Our <span className="text-amber-500">Services</span></h2>
             <p>World-class facilities and expert-led programs for every fitness level.</p>
           </div>
 
@@ -139,7 +135,7 @@ export default function FeaturesPage() {
               <Settings size={14} className="text-neon-500" />
               <span className="text-sm font-medium text-neon-500">Platform Features</span>
             </div>
-            <h2 className="text-[var(--text-primary)]">Built for <span className="gradient-text">Modern Gyms</span></h2>
+            <h2 className="text-[var(--text-primary)]">Built for <span className="text-amber-500">Modern Gyms</span></h2>
             <p>Powerful management tools that automate operations and grow your business.</p>
           </div>
 
@@ -150,11 +146,10 @@ export default function FeaturesPage() {
                 <button
                   key={tab}
                   onClick={() => setActiveTab(i)}
-                  className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer ${
-                    activeTab === i
-                      ? 'bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-lg shadow-primary-500/20'
-                      : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:border-primary-500/30 hover:text-[var(--text-primary)]'
-                  }`}
+                  className={`px-5 py-2.5 rounded-full text-sm font-medium transition-all cursor-pointer ${activeTab === i
+                    ? 'bg-gradient-to-r from-primary-500 to-accent-500 text-white shadow-lg shadow-primary-500/20'
+                    : 'bg-[var(--bg-card)] text-[var(--text-secondary)] border border-[var(--border-color)] hover:border-primary-500/30 hover:text-[var(--text-primary)]'
+                    }`}
                 >
                   {tab}
                 </button>
@@ -178,23 +173,7 @@ export default function FeaturesPage() {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-24 bg-[var(--bg-primary)]">
-        <div className="max-w-3xl mx-auto px-4 text-center reveal">
-          <div className="premium-card !p-12 relative">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-accent-500/5 rounded-2xl" />
-            <div className="relative z-10">
-              <h2 className="text-2xl lg:text-3xl font-extrabold text-[var(--text-primary)] mb-4">Ready to Experience It All?</h2>
-              <p className="text-[var(--text-secondary)] mb-8 max-w-md mx-auto">Start your 14-day free trial and discover why 10,000+ gyms chose BICEPS.</p>
-              <Link to="/register">
-                <Button className="gap-2 px-8 shadow-lg shadow-primary-500/20">
-                  Start Free Trial <ArrowRight size={16} />
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
+
     </div>
   );
 }

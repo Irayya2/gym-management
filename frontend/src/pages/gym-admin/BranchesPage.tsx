@@ -30,7 +30,7 @@ export default function BranchesPage() {
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <Card className="text-center py-4"><MapPin size={24} className="text-primary-500 mx-auto mb-2" /><p className="text-2xl font-bold text-[var(--text-primary)]">3</p><p className="text-sm text-[var(--text-tertiary)]">Total Branches</p></Card>
         <Card className="text-center py-4"><Users size={24} className="text-blue-500 mx-auto mb-2" /><p className="text-2xl font-bold text-[var(--text-primary)]">342</p><p className="text-sm text-[var(--text-tertiary)]">Total Members</p></Card>
-        <Card className="text-center py-4"><DollarSign size={24} className="text-green-500 mx-auto mb-2" /><p className="text-2xl font-bold text-[var(--text-primary)]">₹22.74L</p><p className="text-sm text-[var(--text-tertiary)]">Total Revenue</p></Card>
+        <Card className="text-center py-4"><DollarSign size={24} className="text-emerald-500 mx-auto mb-2" /><p className="text-2xl font-bold text-[var(--text-primary)]">₹22.74L</p><p className="text-sm text-[var(--text-tertiary)]">Total Revenue</p></Card>
       </div>
       <Card className="p-0"><DataTable columns={columns} data={branches} /></Card>
     </div>

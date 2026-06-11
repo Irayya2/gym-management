@@ -42,7 +42,7 @@ export default function AttendancePage() {
       </div>
     )},
     { key: 'checkIn', header: 'Check In', render: (item: Record<string, unknown>) => (
-      <span className="text-green-500 font-medium">{String(item.checkIn)}</span>
+      <span className="text-emerald-500 font-medium">{String(item.checkIn)}</span>
     )},
     { key: 'checkOut', header: 'Check Out', render: (item: Record<string, unknown>) => (
       <span className={item.checkOut === '—' ? 'text-[var(--text-tertiary)]' : 'text-red-400'}>{String(item.checkOut)}</span>
@@ -59,7 +59,7 @@ export default function AttendancePage() {
     <div className="space-y-6 animate-fade-in">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Attendance Tracking</h1>
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">Attendance Tracking</h1>
           <p className="text-sm text-[var(--text-secondary)]">Monitor gym check-ins and attendance patterns</p>
         </div>
         <Button className="gap-2" onClick={() => setMarkOpen(true)}><UserPlus size={16} /> Mark Attendance</Button>
@@ -70,26 +70,26 @@ export default function AttendancePage() {
         <StatCard title="Today's Check-ins" value="156" change="+12 vs yesterday" changeType="positive" icon={<CalendarCheck size={22} className="text-primary-500" />} iconBg="bg-primary-500/10" />
         <StatCard title="Average Daily" value="148" change="Last 30 days" changeType="positive" icon={<Users size={22} className="text-blue-500" />} iconBg="bg-blue-500/10" />
         <StatCard title="Peak Hour" value="6 PM" change="95 check-ins" changeType="positive" icon={<Clock size={22} className="text-accent-500" />} iconBg="bg-accent-500/10" />
-        <StatCard title="Monthly Total" value="3,670" change="+8.5% vs last month" changeType="positive" icon={<TrendingUp size={22} className="text-green-500" />} iconBg="bg-green-500/10" />
+        <StatCard title="Monthly Total" value="3,670" change="+8.5% vs last month" changeType="positive" icon={<TrendingUp size={22} className="text-emerald-500" />} iconBg="bg-emerald-500/10" />
       </div>
 
       {/* Charts Row */}
       <div className="grid lg:grid-cols-2 gap-6">
         <Card>
-          <h3 className="font-semibold text-white mb-4">Weekly Attendance</h3>
+          <h3 className="font-semibold text-[var(--text-primary)] mb-4">Weekly Attendance</h3>
           <ResponsiveContainer width="100%" height={240}>
             <BarChart data={weeklyData}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
               <XAxis dataKey="day" stroke="var(--text-tertiary)" fontSize={12} />
               <YAxis stroke="var(--text-tertiary)" fontSize={12} />
               <Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} />
-              <Bar dataKey="count" fill="#a855f7" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="count" fill="#6366f1" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </Card>
 
         <Card>
-          <h3 className="font-semibold text-white mb-4">Monthly Trend</h3>
+          <h3 className="font-semibold text-[var(--text-primary)] mb-4">Monthly Trend</h3>
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={monthlyTrend}>
               <defs><linearGradient id="attGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="5%" stopColor="#22c55e" stopOpacity={0.3}/><stop offset="95%" stopColor="#22c55e" stopOpacity={0}/></linearGradient></defs>
@@ -105,14 +105,14 @@ export default function AttendancePage() {
 
       {/* Peak Hours */}
       <Card>
-        <h3 className="font-semibold text-white mb-4">Peak Hours Distribution</h3>
+        <h3 className="font-semibold text-[var(--text-primary)] mb-4">Peak Hours Distribution</h3>
         <ResponsiveContainer width="100%" height={200}>
           <BarChart data={peakHours}>
             <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
             <XAxis dataKey="hour" stroke="var(--text-tertiary)" fontSize={10} />
             <YAxis stroke="var(--text-tertiary)" fontSize={12} />
             <Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} />
-            <Bar dataKey="count" fill="#f97316" radius={[3, 3, 0, 0]} />
+            <Bar dataKey="count" fill="#06b6d4" radius={[3, 3, 0, 0]} />
           </BarChart>
         </ResponsiveContainer>
       </Card>
@@ -120,7 +120,7 @@ export default function AttendancePage() {
       {/* Today's Log */}
       <Card className="p-0">
         <div className="p-4 border-b border-[var(--border-color)] flex items-center justify-between">
-          <h3 className="font-semibold text-white">Today's Attendance Log</h3>
+          <h3 className="font-semibold text-[var(--text-primary)]">Today's Attendance Log</h3>
           <Input placeholder="Search..." icon={<Search size={16} />} className="max-w-xs" id="search-attendance" />
         </div>
         <DataTable columns={columns} data={todayLog} />

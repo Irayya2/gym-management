@@ -29,9 +29,9 @@ export default function PlansPage() {
               <Badge variant={plan.active ? 'success' : 'default'}>{plan.active ? 'Active' : 'Inactive'}</Badge>
             </div>
             <div className="mb-4">
-              <span className="text-3xl font-bold text-[var(--text-primary)]">${plan.price}</span>
+              <span className="text-3xl font-bold text-[var(--text-primary)]">₹{plan.price}</span>
               <span className="text-[var(--text-tertiary)]">/mo</span>
-              <p className="text-sm text-[var(--text-tertiary)]">${plan.yearly}/year</p>
+              <p className="text-sm text-[var(--text-tertiary)]">₹{plan.yearly}/year</p>
             </div>
             <div className="space-y-2 mb-4 flex-1">
               <div className="text-sm space-y-1.5">
@@ -43,7 +43,7 @@ export default function PlansPage() {
               <div className="space-y-1.5">
                 {plan.features.map(f => (
                   <p key={f} className="text-sm text-[var(--text-secondary)] flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-green-500" />{f}
+                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-500" />{f}
                   </p>
                 ))}
               </div>
@@ -61,8 +61,8 @@ export default function PlansPage() {
         <form className="space-y-4" onSubmit={e => e.preventDefault()}>
           <Input label="Plan Name" placeholder="e.g. Professional" id="plan-name" />
           <div className="grid grid-cols-2 gap-4">
-            <Input label="Monthly Price ($)" type="number" placeholder="79" id="plan-monthly" />
-            <Input label="Yearly Price ($)" type="number" placeholder="790" id="plan-yearly" />
+            <Input label="Monthly Price (₹)" type="number" placeholder="79" id="plan-monthly" />
+            <Input label="Yearly Price (₹)" type="number" placeholder="790" id="plan-yearly" />
           </div>
           <div className="grid grid-cols-3 gap-4">
             <Input label="Max Members" placeholder="500" id="plan-members" />

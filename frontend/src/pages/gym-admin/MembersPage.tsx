@@ -27,10 +27,70 @@ const subscriptions = [
 ];
 
 export default function MembersPage() {
+  const [membersData, setMembersData] = useState(members);
+  const [subsData, setSubsData] = useState(subscriptions);
+
   const [activeTab, setActiveTab] = useState(0);
   const [addOpen, setAddOpen] = useState(false);
   const [detailOpen, setDetailOpen] = useState(false);
   const [selectedMember, setSelectedMember] = useState<(typeof members)[0] | null>(null);
+
+  // Search State
+  const [memberSearch, setMemberSearch] = useState('');
+  const [subSearch, setSubSearch] = useState('');
+  const [subFilter, setSubFilter] = useState('All');
+  
+  const [toast, setToast] = useState('');
+  
+  // Form State
+  const [newFirstName, setNewFirstName] = useState('');
+  const [newLastName, setNewLastName] = useState('');
+  const [newEmail, setNewEmail] = useState('');
+  const [newPhone, setNewPhone] = useState('');
+  const [newPlan, setNewPlan] = useState('Premium');
+
+  const showToast = (msg: string) => {
+    setToast(msg);
+    setTimeout(() => setToast(''), 3000);
+  };
+
+  const handleAddMember = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newFirstName || !newEmail) return;
+
+    const newName = `${newFirstName} ${newLastName}`.trim();
+    const mockMember = {
+      id: Date.now(),
+      name: newName,
+      email: newEmail,
+      phone: newPhone || '+1 555-0000',
+      plan: newPlan.charAt(0).toUpperCase() + newPlan.slice(1),
+      status: 'Active',
+      joined: 'Today',
+      expiry: 'Next Year',
+      lastPayment: 'Today',
+      attendance: '100%',
+    };
+
+    setMembersData([mockMember, ...membersData]);
+    setAddOpen(false);
+    showToast(`Successfully added ${newName}`);
+    setNewFirstName('');
+    setNewLastName('');
+    setNewEmail('');
+    setNewPhone('');
+  };
+
+  const filteredMembers = membersData.filter(m => 
+    m.name.toLowerCase().includes(memberSearch.toLowerCase()) || 
+    m.email.toLowerCase().includes(memberSearch.toLowerCase())
+  );
+
+  const filteredSubs = subsData.filter(s => {
+    const matchesSearch = s.member.toLowerCase().includes(subSearch.toLowerCase()) || s.plan.toLowerCase().includes(subSearch.toLowerCase());
+    const matchesStatus = subFilter === 'All' || s.status === subFilter;
+    return matchesSearch && matchesStatus;
+  });
 
   // ── Member Columns ─────────────────────────────────
   const memberColumns = [
@@ -76,7 +136,7 @@ export default function MembersPage() {
       <Badge variant={item.status === 'Active' ? 'success' : item.status === 'Expired' ? 'danger' : 'warning'}>{String(item.status)}</Badge>
     )},
     { key: 'autoRenew', header: 'Auto-Renew', render: (item: Record<string, unknown>) => (
-      <span className={`text-xs font-medium ${item.autoRenew ? 'text-green-500' : 'text-[var(--text-tertiary)]'}`}>{item.autoRenew ? '✓ On' : '✗ Off'}</span>
+      <span className={`text-xs font-medium ${item.autoRenew ? 'text-emerald-500' : 'text-[var(--text-tertiary)]'}`}>{item.autoRenew ? '✓ On' : '✗ Off'}</span>
     )},
     { key: 'nextBilling', header: 'Next Billing' },
     { key: 'actions', header: '', render: (item: Record<string, unknown>) => (
@@ -84,7 +144,7 @@ export default function MembersPage() {
         {item.status === 'Active' ? (
           <button className="p-1.5 rounded hover:bg-red-500/10 text-red-500 cursor-pointer" title="Cancel"><XCircle size={15} /></button>
         ) : (
-          <button className="p-1.5 rounded hover:bg-green-500/10 text-green-500 cursor-pointer" title="Renew"><RefreshCw size={15} /></button>
+          <button className="p-1.5 rounded hover:bg-emerald-500/10 text-emerald-500 cursor-pointer" title="Renew"><RefreshCw size={15} /></button>
         )}
       </div>
     )},
@@ -92,8 +152,8 @@ export default function MembersPage() {
 
   const stats = [
     { l: 'Total Members', v: '342', c: 'text-primary-500', icon: <Users size={20} className="text-primary-500" /> },
-    { l: 'Active Subscriptions', v: '298', c: 'text-green-500', icon: <CreditCard size={20} className="text-green-500" /> },
-    { l: 'Expiring Soon', v: '12', c: 'text-yellow-500', icon: <AlertTriangle size={20} className="text-yellow-500" /> },
+    { l: 'Active Subscriptions', v: '298', c: 'text-emerald-500', icon: <CreditCard size={20} className="text-emerald-500" /> },
+    { l: 'Expiring Soon', v: '12', c: 'text-amber-500', icon: <AlertTriangle size={20} className="text-amber-500" /> },
     { l: 'Revenue / Month', v: '₹12.28L', c: 'text-accent-500', icon: <DollarSign size={20} className="text-accent-500" /> },
   ];
 
@@ -102,11 +162,18 @@ export default function MembersPage() {
       {/* Header */}
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-white">Members & Subscriptions</h1>
+          <h1 className="text-2xl font-bold text-[var(--text-primary)]">Members & Subscriptions</h1>
           <p className="text-sm text-[var(--text-secondary)]">Manage members, plans, and billing</p>
         </div>
         <Button className="gap-2" onClick={() => setAddOpen(true)}><UserPlus size={16} /> Add Member</Button>
       </div>
+
+      {toast && (
+        <div className="fixed top-6 right-6 z-50 flex items-center gap-3 px-5 py-3 rounded-xl shadow-2xl animate-fade-in border bg-emerald-500/10 border-emerald-500/30 text-emerald-400">
+          <span className="w-4 h-4 rounded-full bg-emerald-500 flex items-center justify-center text-[8px] text-white">✓</span>
+          <span className="text-sm font-medium">{toast}</span>
+        </div>
+      )}
 
       {/* Stat Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
@@ -125,34 +192,54 @@ export default function MembersPage() {
       {activeTab === 0 ? (
         <Card className="p-0">
           <div className="p-4 border-b border-[var(--border-color)]">
-            <Input placeholder="Search members..." icon={<Search size={16} />} className="max-w-sm" id="search-members" />
+            <Input 
+              placeholder="Search members..." 
+              icon={<Search size={16} />} 
+              value={memberSearch}
+              onChange={(e) => setMemberSearch(e.target.value)}
+              className="max-w-sm" 
+              id="search-members" 
+            />
           </div>
-          <DataTable columns={memberColumns} data={members} />
+          <DataTable columns={memberColumns} data={filteredMembers} />
         </Card>
       ) : (
         <Card className="p-0">
           <div className="p-4 border-b border-[var(--border-color)] flex flex-col sm:flex-row gap-3">
-            <Input placeholder="Search subscriptions..." icon={<Search size={16} />} className="max-w-sm" id="search-subs" />
+            <Input 
+              placeholder="Search subscriptions..." 
+              icon={<Search size={16} />} 
+              value={subSearch}
+              onChange={(e) => setSubSearch(e.target.value)}
+              className="max-w-sm" 
+              id="search-subs" 
+            />
             <div className="flex gap-2 ml-auto">
               {['All', 'Active', 'Expired', 'Frozen'].map(f => (
-                <button key={f} className="px-3 py-1.5 text-xs font-medium rounded-lg border border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--hover-bg)] transition-colors cursor-pointer">{f}</button>
+                <button 
+                  key={f} 
+                  onClick={() => setSubFilter(f)}
+                  className={`px-3 py-1.5 text-xs font-medium rounded-lg border transition-colors cursor-pointer ${subFilter === f ? 'bg-primary-500 text-white border-primary-500' : 'border-[var(--border-color)] text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]'}`}
+                >
+                  {f}
+                </button>
               ))}
             </div>
           </div>
-          <DataTable columns={subColumns} data={subscriptions} />
+          <DataTable columns={subColumns} data={filteredSubs} />
         </Card>
       )}
 
       {/* Add Member Modal */}
       <Modal isOpen={addOpen} onClose={() => setAddOpen(false)} title="Add New Member" size="lg">
-        <form className="space-y-4" onSubmit={e => e.preventDefault()}>
+        <form className="space-y-4" onSubmit={handleAddMember}>
           <div className="grid grid-cols-2 gap-4">
-            <Input label="First Name" placeholder="John" id="mem-first" />
-            <Input label="Last Name" placeholder="Doe" id="mem-last" />
+            <Input label="First Name" placeholder="John" id="mem-first" value={newFirstName} onChange={e => setNewFirstName(e.target.value)} required />
+            <Input label="Last Name" placeholder="Doe" id="mem-last" value={newLastName} onChange={e => setNewLastName(e.target.value)} required />
           </div>
-          <Input label="Email" type="email" placeholder="john@email.com" id="mem-email" />
-          <Input label="Phone" placeholder="+1 555-0100" id="mem-phone" />
-          <Select label="Subscription Plan" options={[
+          <Input label="Email" type="email" placeholder="john@email.com" id="mem-email" value={newEmail} onChange={e => setNewEmail(e.target.value)} required />
+          <Input label="Phone" placeholder="+1 555-0100" id="mem-phone" value={newPhone} onChange={e => setNewPhone(e.target.value)} />
+          <Select label="Subscription Plan" value={newPlan} onChange={e => setNewPlan(e.target.value)} options={[
             { value: 'basic', label: 'Basic — ₹1,577/mo' },
             { value: 'standard', label: 'Standard — ₹2,407/mo' },
             { value: 'premium', label: 'Premium — ₹4,067/mo' },
@@ -164,7 +251,7 @@ export default function MembersPage() {
             { value: 'yearly', label: 'Yearly' },
           ]} />
           <div className="flex gap-2 pt-2">
-            <Button type="submit" className="flex-1">Add Member</Button>
+            <Button type="submit" className="flex-1" disabled={!newFirstName || !newEmail}>Add Member</Button>
             <Button variant="outline" onClick={() => setAddOpen(false)}>Cancel</Button>
           </div>
         </form>
@@ -177,7 +264,7 @@ export default function MembersPage() {
             <div className="flex items-center gap-4">
               <Avatar name={selectedMember.name} size="lg" />
               <div>
-                <h3 className="text-lg font-bold text-white">{selectedMember.name}</h3>
+                <h3 className="text-lg font-bold text-[var(--text-primary)]">{selectedMember.name}</h3>
                 <p className="text-sm text-[var(--text-secondary)]">{selectedMember.email} · {selectedMember.phone}</p>
               </div>
               <Badge variant={selectedMember.status === 'Active' ? 'success' : selectedMember.status === 'Expired' ? 'danger' : 'warning'} className="ml-auto">
@@ -199,7 +286,7 @@ export default function MembersPage() {
             </div>
             {/* Subscription History */}
             <div>
-              <h4 className="text-sm font-semibold text-white mb-3">Subscription History</h4>
+              <h4 className="text-sm font-semibold text-[var(--text-primary)] mb-3">Subscription History</h4>
               <div className="space-y-2">
                 {[
                   { plan: selectedMember.plan, date: `${selectedMember.joined} — ${selectedMember.expiry}`, amount: selectedMember.plan === 'Premium' ? '₹4,067/mo' : selectedMember.plan === 'VIP' ? '₹7,387/mo' : selectedMember.plan === 'Standard' ? '₹2,407/mo' : '₹1,577/mo', st: selectedMember.status },

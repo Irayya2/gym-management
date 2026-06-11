@@ -46,7 +46,7 @@ export default function DietPlannerPage() {
         {[
           { l: 'Total Plans', v: existingPlans.length, icon: <ClipboardList size={20} className="text-primary-500" />, c: 'text-primary-500' },
           { l: 'Members Assigned', v: existingPlans.length, icon: <Users size={20} className="text-blue-500" />, c: 'text-blue-500' },
-          { l: 'Avg Calories', v: '2,000', icon: <Apple size={20} className="text-green-500" />, c: 'text-green-500' },
+          { l: 'Avg Calories', v: '2,000', icon: <Apple size={20} className="text-emerald-500" />, c: 'text-emerald-500' },
           { l: 'Templates', v: mealTemplates.length, icon: <UtensilsCrossed size={20} className="text-accent-500" />, c: 'text-accent-500' },
         ].map(s => (
           <Card key={s.l} className="flex items-center gap-4">
@@ -79,7 +79,7 @@ export default function DietPlannerPage() {
 
       {/* Meal Templates */}
       <Card>
-        <h3 className="font-semibold text-[var(--text-primary)] mb-4 flex items-center gap-2"><Apple size={18} className="text-green-500" /> Meal Templates</h3>
+        <h3 className="font-semibold text-[var(--text-primary)] mb-4 flex items-center gap-2"><Apple size={18} className="text-emerald-500" /> Meal Templates</h3>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
           {mealTemplates.map(t => (
             <div key={t.name} className="bg-[var(--bg-secondary)] rounded-lg p-4 hover:bg-[var(--hover-bg)] cursor-pointer transition-colors">

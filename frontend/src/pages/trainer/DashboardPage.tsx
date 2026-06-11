@@ -1,5 +1,6 @@
 import { StatCard, Card, Badge, Avatar } from '@/components/ui';
 import { Users, CalendarDays, Bell, Clock } from 'lucide-react';
+import { getStoredUser } from '@/utils/auth';
 
 const assignedMembers = [
   { name: 'Alex Thompson', plan: 'Weight Loss', progress: 72, nextSession: 'Today 10:00 AM' },
@@ -22,18 +23,21 @@ const notifications = [
 ];
 
 export default function TrainerDashboard() {
+  const user = getStoredUser();
+  const firstName = (user?.name || 'Trainer').split(' ')[0];
+
   return (
     <div className="space-y-6 animate-fade-in">
       <div>
         <h1 className="text-2xl font-bold text-[var(--text-primary)]">Trainer Dashboard</h1>
-        <p className="text-sm text-[var(--text-secondary)]">Welcome back, Chris! Here's your schedule overview.</p>
+        <p className="text-sm text-[var(--text-secondary)]">Welcome back, {firstName}! Here's your schedule overview.</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Assigned Members" value="28" change="+3 new" changeType="positive" icon={<Users size={22} className="text-primary-500" />} iconBg="bg-primary-500/10" />
         <StatCard title="Today's Classes" value="3" change="Next at 8:00 AM" changeType="positive" icon={<CalendarDays size={22} className="text-blue-500" />} iconBg="bg-blue-500/10" />
         <StatCard title="Sessions This Week" value="18" change="+2 vs last week" changeType="positive" icon={<Clock size={22} className="text-accent-500" />} iconBg="bg-accent-500/10" />
-        <StatCard title="Notifications" value="4" change="2 unread" changeType="positive" icon={<Bell size={22} className="text-yellow-500" />} iconBg="bg-yellow-500/10" />
+        <StatCard title="Notifications" value="4" change="2 unread" changeType="positive" icon={<Bell size={22} className="text-amber-500" />} iconBg="bg-amber-500/10" />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
@@ -79,7 +83,7 @@ export default function TrainerDashboard() {
         <div className="space-y-3">
           {notifications.map((n, i) => (
             <div key={i} className="flex items-start gap-3 py-2 border-b border-[var(--border-color)] last:border-0">
-              <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${n.type === 'success' ? 'bg-green-500' : n.type === 'warning' ? 'bg-yellow-500' : 'bg-blue-500'}`} />
+              <div className={`w-2 h-2 rounded-full mt-1.5 shrink-0 ${n.type === 'success' ? 'bg-emerald-500' : n.type === 'warning' ? 'bg-amber-500' : 'bg-blue-500'}`} />
               <div><p className="text-sm text-[var(--text-primary)]">{n.text}</p><p className="text-xs text-[var(--text-tertiary)]">{n.time}</p></div>
             </div>
           ))}

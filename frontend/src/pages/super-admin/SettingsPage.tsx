@@ -41,7 +41,7 @@ export default function SettingsPage() {
       {activeTab === 1 && (
         <Card>
           <div className="flex items-center gap-3 mb-6">
-            <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center text-green-500"><CreditCard size={20} /></div>
+            <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-500"><CreditCard size={20} /></div>
             <div>
               <h3 className="font-semibold text-[var(--text-primary)]">Payment Gateway</h3>
               <p className="text-sm text-[var(--text-tertiary)]">Configure payment processing</p>
@@ -111,7 +111,7 @@ export default function SettingsPage() {
               <label className="block text-sm font-medium text-[var(--text-secondary)] mb-1.5">Primary Color</label>
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-lg gradient-primary border-2 border-white shadow" />
-                <Input placeholder="#f97316" id="primary-color" />
+                <Input placeholder="#06b6d4" id="primary-color" />
               </div>
             </div>
             <Button className="gap-2 mt-4"><Save size={16} /> Save Changes</Button>

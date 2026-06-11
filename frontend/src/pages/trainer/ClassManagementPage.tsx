@@ -27,7 +27,7 @@ export default function ClassManagementPage() {
       <Badge variant={item.status === 'Present' ? 'success' : 'danger'}>{String(item.status)}</Badge>
     )},
     { key: 'action', header: '', render: (item: Record<string, unknown>) => (
-      item.status === 'Absent' ? <Button size="sm" variant="outline">Mark Present</Button> : <CheckCircle size={18} className="text-green-500" />
+      item.status === 'Absent' ? <Button size="sm" variant="outline">Mark Present</Button> : <CheckCircle size={18} className="text-emerald-500" />
     )},
   ];
 
@@ -49,7 +49,7 @@ export default function ClassManagementPage() {
               <div className="flex items-center gap-2 text-sm text-[var(--text-secondary)]"><Users size={14} />{cls.enrolled}/{cls.capacity} enrolled</div>
             </div>
             <div className="mt-3 h-2 bg-[var(--bg-tertiary)] rounded-full overflow-hidden">
-              <div className={`h-full rounded-full ${cls.enrolled >= cls.capacity ? 'bg-red-500' : 'bg-green-500'}`} style={{ width: `${(cls.enrolled / cls.capacity) * 100}%` }} />
+              <div className={`h-full rounded-full ${cls.enrolled >= cls.capacity ? 'bg-red-500' : 'bg-emerald-500'}`} style={{ width: `${(cls.enrolled / cls.capacity) * 100}%` }} />
             </div>
           </Card>
         ))}

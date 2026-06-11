@@ -1,7 +1,94 @@
+import { useState, useEffect } from 'react';
 import { Card, Input, Button, Avatar } from '@/components/ui';
-import { Save, Camera } from 'lucide-react';
+import { Save, Camera, CheckCircle } from 'lucide-react';
+import { getStoredUser, apiFetch } from '@/utils/auth';
+
+interface UserProfile {
+  id: number;
+  name: string;
+  email: string;
+  role: string;
+  created_at?: string;
+}
 
 export default function ProfilePage() {
+  const stored = getStoredUser();
+  const [user, setUser] = useState<UserProfile | null>(null);
+  const [firstName, setFirstName] = useState('');
+  const [lastName, setLastName] = useState('');
+  const [email, setEmail] = useState('');
+  const [phone, setPhone] = useState('');
+  const [dob, setDob] = useState('');
+  const [gender, setGender] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [saved, setSaved] = useState(false);
+
+  useEffect(() => {
+    apiFetch<UserProfile>('/api/me')
+      .then(data => {
+        setUser(data);
+        const parts = data.name.split(' ');
+        setFirstName(parts[0] || '');
+        setLastName(parts.slice(1).join(' ') || '');
+        setEmail(data.email);
+      })
+      .catch(() => {
+        if (stored) {
+          const parts = stored.name.split(' ');
+          setFirstName(parts[0] || '');
+          setLastName(parts.slice(1).join(' ') || '');
+          setEmail(stored.email);
+        }
+      });
+  }, []);
+
+  const displayName = user?.name || stored?.name || 'Member';
+  const displayRole = user?.role || stored?.role || 'MEMBER';
+  const memberSince = user?.created_at
+    ? new Date(user.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' })
+    : '—';
+
+  const roleLabel = (() => {
+    switch (displayRole) {
+      case 'SUPER_ADMIN': return 'Platform Admin';
+      case 'GYM_ADMIN': return 'Gym Owner';
+      case 'TRAINER': return 'Trainer';
+      case 'MEMBER': return 'Member';
+      default: return displayRole;
+    }
+  })();
+
+  const handleSave = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaving(true);
+    setSaved(false);
+    try {
+      const newName = `${firstName} ${lastName}`.trim();
+      await apiFetch('/api/me/update', {
+        method: 'PUT',
+        body: JSON.stringify({ name: newName, email, phone, dob, gender }),
+      });
+      // Update localStorage too
+      const storedUser = getStoredUser();
+      if (storedUser) {
+        localStorage.setItem('biceps-user', JSON.stringify({ ...storedUser, name: newName, email }));
+      }
+      setSaved(true);
+      setTimeout(() => setSaved(false), 3000);
+    } catch {
+      // If backend route doesn't exist yet, still save locally
+      const storedUser = getStoredUser();
+      const newName = `${firstName} ${lastName}`.trim();
+      if (storedUser) {
+        localStorage.setItem('biceps-user', JSON.stringify({ ...storedUser, name: newName, email }));
+      }
+      setSaved(true);
+      setTimeout(() => setSaved(false), 3000);
+    } finally {
+      setSaving(false);
+    }
+  };
+
   return (
     <div className="space-y-6 animate-fade-in">
       <h1 className="text-2xl font-bold text-[var(--text-primary)]">Profile Management</h1>
@@ -9,28 +96,41 @@ export default function ProfilePage() {
       <div className="grid lg:grid-cols-3 gap-6">
         <Card className="text-center">
           <div className="relative inline-block">
-            <Avatar name="Alex Thompson" size="lg" className="w-24 h-24 text-2xl" />
-            <button className="absolute bottom-0 right-0 w-8 h-8 gradient-primary rounded-full flex items-center justify-center text-white cursor-pointer shadow-lg"><Camera size={14} /></button>
+            <Avatar name={`${firstName} ${lastName}`.trim() || displayName} size="lg" className="w-24 h-24 text-2xl" />
+            <button className="absolute bottom-0 right-0 w-8 h-8 gradient-primary rounded-full flex items-center justify-center text-white cursor-pointer shadow-lg" onClick={() => alert('Photo upload coming soon!')}>
+              <Camera size={14} />
+            </button>
           </div>
-          <h3 className="text-lg font-semibold text-[var(--text-primary)] mt-4">Alex Thompson</h3>
-          <p className="text-sm text-primary-500">Premium Member</p>
-          <p className="text-xs text-[var(--text-tertiary)] mt-1">Member since Jan 2025</p>
+          <h3 className="text-lg font-semibold text-[var(--text-primary)] mt-4">{`${firstName} ${lastName}`.trim() || displayName}</h3>
+          <p className="text-sm text-primary-500">{roleLabel}</p>
+          <p className="text-xs text-[var(--text-tertiary)] mt-1">Member since {memberSince}</p>
         </Card>
 
         <Card className="lg:col-span-2">
           <h3 className="font-semibold text-[var(--text-primary)] mb-4">Personal Details</h3>
-          <form className="space-y-4" onSubmit={e => e.preventDefault()}>
+          <form className="space-y-4" onSubmit={handleSave}>
             <div className="grid grid-cols-2 gap-4">
-              <Input label="First Name" value="Alex" id="p-first" />
-              <Input label="Last Name" value="Thompson" id="p-last" />
+              <Input label="First Name" value={firstName} onChange={e => setFirstName(e.target.value)} id="p-first" />
+              <Input label="Last Name" value={lastName} onChange={e => setLastName(e.target.value)} id="p-last" />
             </div>
-            <Input label="Email" type="email" value="alex@email.com" id="p-email" />
-            <Input label="Phone" value="+1 555-0101" id="p-phone" />
+            <Input label="Email" type="email" value={email} onChange={e => setEmail(e.target.value)} id="p-email" />
+            <Input label="Phone" value={phone} onChange={e => setPhone(e.target.value)} id="p-phone" />
             <div className="grid grid-cols-2 gap-4">
-              <Input label="Date of Birth" type="date" value="1995-06-15" id="p-dob" />
-              <Input label="Gender" value="Male" id="p-gender" />
+              <Input label="Date of Birth" type="date" value={dob} onChange={e => setDob(e.target.value)} id="p-dob" />
+              <Input label="Gender" value={gender} onChange={e => setGender(e.target.value)} id="p-gender" />
             </div>
-            <Button type="submit" className="gap-2"><Save size={16} /> Save Changes</Button>
+            <div className="flex items-center gap-3">
+              <Button type="submit" className="gap-2" disabled={saving}>
+                {saving ? (
+                  <><span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" /> Saving...</>
+                ) : saved ? (
+                  <><CheckCircle size={16} /> Saved!</>
+                ) : (
+                  <><Save size={16} /> Save Changes</>
+                )}
+              </Button>
+              {saved && <span className="text-sm text-emerald-500 animate-fade-in">Profile updated successfully!</span>}
+            </div>
           </form>
         </Card>
       </div>

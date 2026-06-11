@@ -1,4 +1,4 @@
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useTheme } from '@/contexts/ThemeContext';
 import { useState, type ReactNode } from 'react';
 import { Sun, Moon, Menu, X, Bell, Search, ChevronDown, Dumbbell } from 'lucide-react';
@@ -20,10 +20,40 @@ interface DashboardLayoutProps {
 
 export default function DashboardLayout({ navItems, portalName, userName, userRole }: DashboardLayoutProps) {
   const { theme, toggleTheme } = useTheme();
+  const navigate = useNavigate();
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
+  const [notificationsOpen, setNotificationsOpen] = useState(false);
   const location = useLocation();
+
+  const handleSignOut = () => {
+    localStorage.removeItem('biceps-user');
+    navigate('/login');
+  };
+
+  const normalizedRole = userRole.toLowerCase();
+  const normalizedPortal = portalName.toLowerCase();
+
+  const profileRoute = normalizedPortal.includes('super') || normalizedRole.includes('super') || normalizedRole.includes('platform admin')
+    ? '/super-admin'
+    : normalizedPortal.includes('gym') || normalizedRole.includes('gym')
+      ? '/gym-admin'
+      : normalizedPortal.includes('member') || normalizedRole.includes('member')
+        ? '/member/profile'
+        : normalizedPortal.includes('trainer') || normalizedRole.includes('trainer')
+          ? '/trainer'
+          : '/';
+
+  const settingsRoute = normalizedPortal.includes('super') || normalizedRole.includes('super') || normalizedRole.includes('platform admin')
+    ? '/super-admin/settings'
+    : normalizedPortal.includes('gym') || normalizedRole.includes('gym')
+      ? '/gym-admin'
+      : normalizedPortal.includes('member') || normalizedRole.includes('member')
+        ? '/member/profile'
+        : normalizedPortal.includes('trainer') || normalizedRole.includes('trainer')
+          ? '/trainer'
+          : '/';
 
   return (
     <div className="min-h-screen flex bg-[var(--bg-secondary)]">
@@ -114,10 +144,33 @@ export default function DashboardLayout({ navItems, portalName, userName, userRo
             <button onClick={toggleTheme} className="p-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors cursor-pointer text-[var(--text-secondary)]">
               {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
             </button>
-            <button className="p-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors cursor-pointer text-[var(--text-secondary)] relative">
+            <button
+              onClick={() => setNotificationsOpen(prev => !prev)}
+              className="p-2 rounded-lg hover:bg-[var(--hover-bg)] transition-colors cursor-pointer text-[var(--text-secondary)] relative"
+            >
               <Bell size={18} />
               <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-primary-500 rounded-full" />
             </button>
+            {notificationsOpen && (
+              <div className="absolute right-20 top-16 w-72 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg shadow-xl z-50 overflow-hidden animate-fade-in">
+                <div className="p-3 border-b border-[var(--border-color)]">
+                  <p className="font-semibold text-sm text-[var(--text-primary)]">Notifications</p>
+                </div>
+                <div className="max-h-60 overflow-y-auto">
+                  <button className="w-full text-left px-3 py-2 text-xs text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]" onClick={() => setNotificationsOpen(false)}>
+                    Close
+                  </button>
+                  <div className="space-y-2 px-3 pb-3">
+                    <p className="text-sm text-[var(--text-primary)]">• Alex Thompson completed his workout plan</p>
+                    <p className="text-xs text-[var(--text-tertiary)]">2 hours ago</p>
+                    <p className="text-sm text-[var(--text-primary)]">• New class booking: Jessica Lee → HIIT Blast</p>
+                    <p className="text-xs text-[var(--text-tertiary)]">3 hours ago</p>
+                    <p className="text-sm text-[var(--text-primary)]">• Ryan Murphy missed yesterday's session</p>
+                    <p className="text-xs text-[var(--text-tertiary)]">1 day ago</p>
+                  </div>
+                </div>
+              </div>
+            )}
             <div className="relative ml-1">
               <button onClick={() => setProfileOpen(!profileOpen)} className="flex items-center gap-2 p-1.5 rounded-lg hover:bg-[var(--hover-bg)] transition-colors cursor-pointer">
                 <Avatar name={userName} size="sm" />
@@ -129,10 +182,10 @@ export default function DashboardLayout({ navItems, portalName, userName, userRo
               </button>
               {profileOpen && (
                 <div className="absolute right-0 mt-2 w-48 bg-[var(--bg-card)] border border-[var(--border-color)] rounded-lg shadow-xl py-1 animate-fade-in">
-                  <Link to="/" className="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]" onClick={() => setProfileOpen(false)}>Profile</Link>
-                  <Link to="/" className="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]" onClick={() => setProfileOpen(false)}>Settings</Link>
+                  <Link to={profileRoute} className="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]" onClick={() => setProfileOpen(false)}>Profile</Link>
+                  <Link to={settingsRoute} className="block px-4 py-2 text-sm text-[var(--text-secondary)] hover:bg-[var(--hover-bg)]" onClick={() => setProfileOpen(false)}>Settings</Link>
                   <hr className="border-[var(--border-color)] my-1" />
-                  <Link to="/login" className="block px-4 py-2 text-sm text-red-500 hover:bg-[var(--hover-bg)]" onClick={() => setProfileOpen(false)}>Sign Out</Link>
+                  <button className="block w-full text-left px-4 py-2 text-sm text-red-500 hover:bg-[var(--hover-bg)] cursor-pointer" onClick={() => { setProfileOpen(false); handleSignOut(); }}>Sign Out</button>
                 </div>
               )}
             </div>

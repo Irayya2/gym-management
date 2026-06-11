@@ -1,0 +1,594 @@
+================================================================================
+COMPREHENSIVE PROJECT ANALYSIS PROMPT
+================================================================================
+Project: BICEPS GYM MANAGEMENT PLATFORM
+Type: Full-Stack Web Application (React + Flask + SQLite)
+================================================================================
+
+Please analyze the uploaded project files comprehensively and generate complete
+documentation covering ALL of the following sections. Be thorough, detailed,
+and provide examples where applicable.
+
+================================================================================
+SECTION 1: PROJECT OVERVIEW
+================================================================================
+Provide:
+- Project Name: BICEPS Gym Management Platform
+- Project Type: Multi-role SaaS Gym Management Web Application
+- Project Purpose and objectives
+- Target audience / end users
+- Technology stack summary
+- Key features and capabilities
+- Project scope (what it does and what it doesn't)
+
+================================================================================
+SECTION 2: TECHNOLOGY STACK
+================================================================================
+List every technology used with version numbers:
+
+FRONTEND:
+- React 19.2.4 with TypeScript
+- Vite 8.0 (Build Tool)
+- TailwindCSS 4.2.2 (Styling Framework)
+- React Router DOM 7.13.1 (Client-side Routing)
+- Recharts 3.8.0 (Data Visualization / Charts)
+- Lucide React 0.577.0 (Icon Library)
+- clsx 2.1.1 (Class Utility)
+
+BACKEND:
+- Python / Flask 3.0.3 (REST API Server)
+- Flask-CORS 4.0.0 (Cross-Origin Resource Sharing)
+- Flask-JWT-Extended (JWT Authentication)
+- Flask-Mail (SMTP Email Notifications)
+- Flask-Limiter (Rate Limiting)
+- Werkzeug 3.0.3 (Password Hashing)
+- bcrypt (Password Hashing — secondary)
+- PyJWT 2.8.0 (JSON Web Tokens)
+
+DATABASE:
+- SQLite 3 (Embedded Relational Database)
+
+DEVELOPMENT TOOLS:
+- ESLint 9.39.4 (Linting)
+- TypeScript 5.9.3 (Type Safety)
+- @vitejs/plugin-react 6.0.0
+
+================================================================================
+SECTION 3: COMPLETE PROJECT STRUCTURE
+================================================================================
+Document the full directory tree with descriptions:
+
+creatin/
+├── backend/                    # Flask REST API Server
+│   ├── .env                    # Environment variables (SMTP, secrets)
+│   ├── app.py                  # Main Flask application (459 lines)
+│   │                           # Contains all API endpoints
+│   ├── database.py             # Database connection & initialization
+│   ├── requirements.txt        # Python dependencies
+│   └── venv/                   # Python virtual environment
+│
+├── database/                   # Database Layer
+│   ├── schema.sql              # Complete SQL schema (198 lines, 14 tables)
+│   ├── gym_platform.db         # SQLite database file
+│   └── Schema.png              # Visual ER diagram
+│
+├── frontend/                   # React + TypeScript SPA
+│   ├── index.html              # HTML entry point
+│   ├── package.json            # npm dependencies & scripts
+│   ├── vite.config.ts          # Vite configuration with path aliases
+│   ├── tsconfig.json           # TypeScript base configuration
+│   ├── tsconfig.app.json       # App-specific TS config
+│   ├── tsconfig.node.json      # Node-specific TS config
+│   ├── eslint.config.js        # ESLint configuration
+│   └── src/
+│       ├── main.tsx            # Application entry point
+│       ├── App.tsx             # Root component with routing (267 lines)
+│       ├── index.css           # Global design system & theme (493 lines)
+│       ├── vite-env.d.ts       # Vite type declarations
+│       ├── assets/             # Static assets
+│       ├── components/
+│       │   ├── ui/
+│       │   │   ├── index.tsx           # Reusable UI Component Library
+│       │   │   │                       # (Button, Card, Input, Badge,
+│       │   │   │                       #  StatCard, Modal, DataTable,
+│       │   │   │                       #  Avatar, Toggle, Tabs, Select,
+│       │   │   │                       #  TextArea, EmptyState)
+│       │   │   ├── HeroVideoCarousel.tsx
+│       │   │   ├── HeroImageCarousel.tsx
+│       │   │   ├── HeroBackgroundCarousel.tsx
+│       │   │   ├── image1.png
+│       │   │   ├── image2.png
+│       │   │   └── image3.png
+│       │   └── videos/
+│       ├── contexts/
+│       │   └── ThemeContext.tsx     # Light/Dark theme management
+│       ├── hooks/
+│       │   └── useScrollReveal.ts  # Intersection Observer animations
+│       ├── layouts/
+│       │   ├── PublicLayout.tsx     # Public website layout + navbar + footer
+│       │   └── DashboardLayout.tsx  # Admin dashboard layout + sidebar
+│       ├── pages/
+│       │   ├── auth/               # Authentication Pages
+│       │   │   ├── LoginPage.tsx
+│       │   │   ├── RegisterPage.tsx
+│       │   │   └── ForgotPasswordPage.tsx
+│       │   ├── public/             # Public-facing Marketing Pages
+│       │   │   ├── HomePage.tsx
+│       │   │   ├── AboutPage.tsx
+│       │   │   ├── ContactPage.tsx
+│       │   │   ├── FeaturesPage.tsx
+│       │   │   ├── PricingPage.tsx
+│       │   │   └── TrainersPage.tsx
+│       │   ├── super-admin/        # Super Admin Portal (7 pages)
+│       │   │   ├── DashboardPage.tsx
+│       │   │   ├── GymsPage.tsx
+│       │   │   ├── UsersPage.tsx
+│       │   │   ├── PendingUsersPage.tsx
+│       │   │   ├── PlansPage.tsx
+│       │   │   ├── RevenuePage.tsx
+│       │   │   └── SettingsPage.tsx
+│       │   ├── gym-admin/          # Gym Admin Portal (8 pages)
+│       │   │   ├── DashboardPage.tsx
+│       │   │   ├── BranchesPage.tsx
+│       │   │   ├── MembersPage.tsx
+│       │   │   ├── TrainersPage.tsx
+│       │   │   ├── StaffPage.tsx
+│       │   │   ├── ClassesPage.tsx
+│       │   │   ├── EquipmentPage.tsx
+│       │   │   └── AttendancePage.tsx
+│       │   ├── member/             # Member Portal (9 pages)
+│       │   │   ├── DashboardPage.tsx
+│       │   │   ├── ProfilePage.tsx
+│       │   │   ├── MembershipPage.tsx
+│       │   │   ├── ClassBookingPage.tsx
+│       │   │   ├── WorkoutPlanPage.tsx
+│       │   │   ├── DietPlanPage.tsx
+│       │   │   ├── ProgressPage.tsx
+│       │   │   ├── PaymentsPage.tsx
+│       │   │   └── AttendancePage.tsx
+│       │   └── trainer/            # Trainer Portal (5 pages)
+│       │       ├── DashboardPage.tsx
+│       │       ├── MemberProgressPage.tsx
+│       │       ├── WorkoutCreatorPage.tsx
+│       │       ├── DietPlannerPage.tsx
+│       │       └── ClassManagementPage.tsx
+│       └── utils/
+│           └── auth.ts             # Auth utilities (token, headers, fetch)
+│
+├── login_credentials.txt       # Default test credentials
+└── start.sh                    # Startup script
+
+================================================================================
+SECTION 4: DATABASE DESIGN
+================================================================================
+Document ALL tables with:
+- Table name and purpose
+- All columns with data types
+- Primary keys, foreign keys
+- Constraints (CHECK, NOT NULL, UNIQUE, DEFAULT)
+- Relationships between tables
+
+TABLES (14 total):
+1.  users              - System users with RBAC roles
+2.  gyms               - Gym organizations
+3.  branches           - Physical locations per gym
+4.  platform_plans     - SaaS subscription tiers
+5.  gym_subscriptions  - Gym-to-plan mappings
+6.  gym_plans          - Membership plans for members
+7.  gym_members        - Member-gym associations
+8.  gym_staff          - Staff/trainer assignments
+9.  classes            - Fitness class schedules
+10. class_bookings     - Member class reservations
+11. attendance         - Check-in/check-out records
+12. equipment          - Gym equipment inventory
+13. workouts           - Workout plan assignments
+14. diet_plans         - Diet plan assignments
+15. member_progress    - Body metrics tracking
+16. payments           - Financial transactions
+17. password_setup_tokens - Password reset tokens
+
+Extract complete schema with all columns, types, and constraints.
+
+================================================================================
+SECTION 5: DATA FLOW DIAGRAMS
+================================================================================
+Generate Data Flow Diagrams:
+
+DFD Level 0 (Context Diagram):
+- External entities: Members, Trainers, Gym Admins, Super Admins
+- System: BICEPS Gym Platform
+- Data stores: SQLite Database, Email System
+
+DFD Level 1 (Main Processes):
+- P1: Authentication & Authorization
+- P2: User Registration & Approval
+- P3: Gym & Branch Management
+- P4: Member Management
+- P5: Class Scheduling & Booking
+- P6: Workout & Diet Planning
+- P7: Progress Tracking
+- P8: Payment Processing
+- P9: Analytics & Reporting
+
+DFD Level 2 (Detailed for each process):
+- Break down each Level 1 process
+
+================================================================================
+SECTION 6: USER INTERFACES
+================================================================================
+Document ALL pages/screens:
+
+PUBLIC PAGES (6):
+- Home Page (Hero, Stats, Features, How It Works, Benefits, Testimonials, Pricing)
+- About Page
+- Features/Services Page
+- Pricing/Plans Page
+- Trainers Page
+- Contact Page
+
+AUTH PAGES (3):
+- Login Page (Email/Password, Social Login buttons, Status messages)
+- Register Page
+- Forgot Password Page
+
+SUPER ADMIN PORTAL (7):
+- Dashboard (Revenue charts, Gym growth, Recent registrations)
+- Gym Organizations Management
+- User Management (Approve/Reject with role assignment)
+- Pending Users Review
+- Subscription Plans Management
+- Revenue Analytics
+- System Settings
+
+GYM ADMIN PORTAL (8):
+- Dashboard (Member stats, revenue)
+- Branches Management
+- Members & Subscriptions (Dual-tab: Members + Subscriptions)
+- Trainers Management
+- Staff Management
+- Classes Management
+- Equipment Inventory
+- Attendance Tracking
+
+MEMBER PORTAL (9):
+- Dashboard (Workout stats, Membership card, Classes, Fitness metrics)
+- Profile Page
+- Membership Status
+- Class Booking
+- Workout Plan Viewer
+- Diet Plan Viewer
+- Progress Tracking
+- Payment History
+- Attendance Log
+
+TRAINER PORTAL (5):
+- Dashboard (Assigned members, Schedule)
+- Member Progress Tracking
+- Workout Creator (Plan builder with exercise library)
+- Diet Planner
+- Class Management
+
+TOTAL: 38 pages/screens
+
+================================================================================
+SECTION 7: SYSTEM MODULES & COMPONENTS
+================================================================================
+Document all reusable components:
+
+UI COMPONENT LIBRARY (13 components):
+1.  Button       - Primary, Secondary, Outline, Ghost, Danger variants
+2.  Card         - Container with optional hover effect
+3.  Input        - Form input with label and icon support
+4.  Badge        - Status indicators (Default, Success, Warning, Danger, Info)
+5.  StatCard     - Dashboard metric display
+6.  Modal        - Overlay dialog (SM, MD, LG sizes)
+7.  DataTable    - Generic typed data table with custom renderers
+8.  Avatar       - User profile picture or initials
+9.  Toggle       - Switch control
+10. Tabs         - Tab navigation
+11. Select       - Dropdown select
+12. TextArea     - Multi-line text input
+13. EmptyState   - Zero-data placeholder
+
+LAYOUT COMPONENTS:
+- PublicLayout   - Public website with Navbar, Footer
+- DashboardLayout - Role-based sidebar + top bar
+
+CONTEXT PROVIDERS:
+- ThemeProvider  - Light/Dark mode with localStorage persistence
+
+CUSTOM HOOKS:
+- useScrollReveal - IntersectionObserver scroll animations
+
+CAROUSEL COMPONENTS:
+- HeroVideoCarousel
+- HeroImageCarousel
+- HeroBackgroundCarousel
+
+================================================================================
+SECTION 8: API ENDPOINTS
+================================================================================
+Document ALL REST API endpoints:
+
+AUTH ENDPOINTS:
+- POST /api/auth/login          - User login with JWT
+- POST /api/auth/register       - Register with password
+- POST /register                - Register without password (admin approval)
+- POST /signup                  - Alias for register with password
+- GET  /api/me                  - Get current user profile
+- POST /set-password            - Set password via token
+- GET  /api/health              - Health check
+
+SUPER ADMIN ENDPOINTS:
+- GET  /api/super-admin/gyms              - List all gyms
+- GET  /api/super-admin/users             - List all users
+- GET  /admin/users                       - Alias for user list
+- GET  /api/super-admin/pending-users     - List pending registrations
+- POST /api/super-admin/users/:id/approve - Approve user + assign role
+- POST /admin/approve/:id                 - Approve + send setup email
+- POST /api/super-admin/users/:id/reject  - Reject user registration
+- POST /admin/reject/:id                  - Alias for reject
+
+GYM ADMIN ENDPOINTS:
+- GET  /api/gym-admin/members    - List gym members
+- GET  /api/gym-admin/branches   - List gym branches
+- POST /api/gym-admin/branches   - Create new branch
+
+MEMBER ENDPOINTS:
+- GET  /api/member/profile/:id   - Get member profile + membership
+
+TRAINER ENDPOINTS:
+- POST /api/trainer/workouts     - Create workout plan
+
+For each endpoint document:
+- HTTP method and path
+- Required headers (Authorization: Bearer <token>)
+- Request body format (JSON)
+- Response format (JSON)
+- Status codes
+- Authentication requirements
+- Role restrictions
+
+================================================================================
+SECTION 9: FUNCTIONAL REQUIREMENTS
+================================================================================
+List all functional requirements:
+
+FR1: Multi-Role Authentication System
+  - JWT-based login with role detection
+  - Registration with admin approval workflow
+  - Password setup via email token
+  - Rate limiting (5 attempts/minute on login)
+  - Status-based access (PENDING, ACTIVE, REJECTED)
+
+FR2: User Management (Super Admin)
+  - View all users with search and filter
+  - Approve/Reject registrations
+  - Role assignment during approval
+  - Email notifications on approval/rejection
+
+FR3: Gym & Branch Management
+  - Create and manage gyms
+  - Add multiple branches per gym
+  - Track branch locations and contacts
+
+FR4: Member Management (Gym Admin)
+  - Add/view members with subscription details
+  - Track membership status and expiry
+  - Monitor attendance percentages
+  - View payment history
+
+FR5: Class Scheduling & Booking
+  - Create classes with capacity limits
+  - Members can book classes
+  - Track booking status
+
+FR6: Trainer Workout System
+  - Create workout plans with exercise library
+  - Assign plans to members
+  - Duplicate and manage existing plans
+
+FR7: Diet Plan Management
+  - Trainers create diet plans
+  - Members view assigned plans
+
+FR8: Progress Tracking
+  - Track weight, body fat, muscle mass
+  - View historical progress data
+
+FR9: Attendance System
+  - Check-in/check-out tracking
+  - Attendance statistics
+
+FR10: Payment Processing
+  - Track payment history
+  - Multiple payment types (Platform, Gym, One-time)
+
+FR11: Analytics & Reporting
+  - Revenue charts and trends
+  - Member growth analytics
+  - Gym growth tracking
+
+FR12: Theme Support
+  - Light/Dark mode toggle
+  - Persistent theme preference
+
+================================================================================
+SECTION 10: NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+- Performance: Rate limiting (200/day, 50/hour default)
+- Security: JWT authentication, password hashing (scrypt/bcrypt)
+- Usability: Responsive design, mobile-optimized
+- Scalability: Multi-branch, multi-gym architecture
+- Accessibility: Semantic HTML, ARIA labels
+- Reliability: 99.9% uptime target
+- Maintainability: Component-based architecture
+
+================================================================================
+SECTION 11: SECURITY ANALYSIS
+================================================================================
+
+AUTHENTICATION:
+- JWT tokens with role claims
+- Dual password hashing (Werkzeug scrypt + bcrypt)
+- No plaintext password comparison
+- Token-based password setup with 24-hour expiry
+
+AUTHORIZATION:
+- Role-based access control (RBAC) decorator: role_required()
+- 7 user roles: SUPER_ADMIN, GYM_ADMIN, TRAINER, STAFF, MEMBER, GYM_WORKER, BUILDER
+- Frontend ProtectedRoute component
+- Status-based gating (PENDING, ACTIVE, REJECTED)
+
+RATE LIMITING:
+- Login: 5 per minute
+- Global: 200 per day, 50 per hour
+
+EMAIL SECURITY:
+- SMTP with TLS/SSL support
+- App-specific passwords (Gmail)
+
+CORS:
+- Enabled with credentials support
+
+================================================================================
+SECTION 12: CONFIGURATION & ENVIRONMENT
+================================================================================
+
+ENVIRONMENT VARIABLES (.env):
+- SECRET_KEY         - Flask secret key
+- SMTP_HOST          - Email server (smtp.gmail.com)
+- SMTP_PORT          - SMTP port (587)
+- SMTP_USER          - Email username
+- SMTP_PASS          - Email app password
+- MAIL_USE_TLS       - TLS toggle (True)
+- MAIL_USE_SSL       - SSL toggle (False)
+- FROM_EMAIL         - Sender email address
+- FRONTEND_URL       - Frontend base URL
+- JWT_SECRET_KEY     - JWT signing key
+
+LOCAL STORAGE KEYS:
+- biceps-user        - User session data (token, role, name, etc.)
+- biceps-theme       - Theme preference (light/dark)
+
+================================================================================
+SECTION 13: DESIGN SYSTEM & AESTHETICS
+================================================================================
+
+COLOR PALETTE:
+- Primary: #FF4D4D (Red) — 10-shade scale
+- Accent:  #FFD700 (Gold) — 10-shade scale
+- Success: #10b981 (Emerald)
+- Warning: #f59e0b (Amber)
+- Danger:  #ef4444 (Red)
+- Dark:    #1A1A1A (Neutral) — 11-shade scale
+
+TYPOGRAPHY:
+- Font: Inter (Google Fonts)
+- Weights: 300–900
+
+EFFECTS:
+- Glassmorphism (glass-card, glass-nav)
+- Gradients (gradient-primary, gradient-accent, gradient-hero, gradient-mesh)
+- Glow effects (glow-orange, glow-purple, hover-glow)
+- Premium card hover animations
+
+ANIMATIONS:
+- fadeIn, slideUp, slideRight
+- float, pulseGlow, gradientShift, shimmer
+- Scroll reveal (reveal, reveal-left, reveal-right, reveal-scale)
+- Stagger children (up to 8 children)
+
+RESPONSIVE:
+- Mobile-first approach
+- Breakpoints: sm, md, lg, xl
+- Collapsible sidebar
+- Mobile menu overlay
+
+================================================================================
+SECTION 14: TESTING & SAMPLE DATA
+================================================================================
+
+DEFAULT TEST ACCOUNTS:
+| Role         | Email           | Password  | Status |
+|-------------|-----------------|-----------|--------|
+| SUPER_ADMIN | admin@gym.com   | password  | ACTIVE |
+| GYM_ADMIN   | sarah@gym.com   | password  | ACTIVE |
+| MEMBER      | alex@gym.com    | password  | ACTIVE |
+| TRAINER     | chris@gym.com   | password  | ACTIVE |
+
+SEEDED DATA:
+- 1 Gym: "Biceps Gym" (Owner: Sarah Chen)
+- 1 Branch: "Downtown Branch" (123 Main St)
+- 1 Member enrollment: Alex Thompson
+
+================================================================================
+SECTION 15: USER ROLES & PERMISSIONS
+================================================================================
+
+SUPER_ADMIN (Platform Admin):
+  ✓ View/manage all gyms
+  ✓ View/manage all users
+  ✓ Approve/reject registrations
+  ✓ Assign roles
+  ✓ Manage subscription plans
+  ✓ View platform-wide revenue analytics
+  ✓ System settings
+
+GYM_ADMIN (Gym Owner):
+  ✓ Manage gym branches
+  ✓ Manage gym members
+  ✓ Manage subscriptions
+  ✓ Manage trainers
+  ✓ Manage staff
+  ✓ Manage classes
+  ✓ Manage equipment
+  ✓ Track attendance
+
+TRAINER:
+  ✓ View dashboard
+  ✓ Track member progress
+  ✓ Create workout plans
+  ✓ Create diet plans
+  ✓ Manage classes
+
+MEMBER:
+  ✓ View dashboard
+  ✓ View/edit profile
+  ✓ View membership
+  ✓ Book classes
+  ✓ View workout plans
+  ✓ View diet plans
+  ✓ Track progress
+  ✓ View payment history
+  ✓ View attendance
+
+================================================================================
+SECTION 16: LIMITATIONS & FUTURE ENHANCEMENTS
+================================================================================
+
+CURRENT LIMITATIONS:
+- Some endpoints lack JWT authentication middleware
+- Frontend uses mock data for several dashboard pages
+- No file upload capability
+- No payment gateway integration (payment tracking only)
+- Social login buttons (Google, GitHub) are UI-only
+- No real-time notifications (WebSocket)
+- Single SQLite database (not production-scalable)
+
+POTENTIAL ENHANCEMENTS:
+- Real payment integration (Stripe/Razorpay)
+- Push notifications
+- Mobile app (React Native)
+- Real-time chat between trainer and member
+- Attendance via QR code/NFC
+- Advanced reporting with PDF exports
+- Multi-language support (i18n)
+- Production database migration (PostgreSQL)
+- CI/CD pipeline
+- Unit and integration testing suite
+
+================================================================================
+END OF ANALYSIS PROMPT
+================================================================================

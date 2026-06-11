@@ -38,8 +38,8 @@ export default function MemberAttendancePage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="This Month" value="17" change="out of 20 days" changeType="positive" icon={<CalendarCheck size={22} className="text-primary-500" />} iconBg="bg-primary-500/10" />
         <StatCard title="Current Streak" value="4 days" change="Keep it going!" changeType="positive" icon={<Flame size={22} className="text-red-500" />} iconBg="bg-red-500/10" />
-        <StatCard title="Best Streak" value="12 days" change="Set on Mar 15" changeType="positive" icon={<Award size={22} className="text-yellow-500" />} iconBg="bg-yellow-500/10" />
-        <StatCard title="Attendance Rate" value="85%" change="+5% vs last month" changeType="positive" icon={<TrendingUp size={22} className="text-green-500" />} iconBg="bg-green-500/10" />
+        <StatCard title="Best Streak" value="12 days" change="Set on Mar 15" changeType="positive" icon={<Award size={22} className="text-amber-500" />} iconBg="bg-amber-500/10" />
+        <StatCard title="Attendance Rate" value="85%" change="+5% vs last month" changeType="positive" icon={<TrendingUp size={22} className="text-emerald-500" />} iconBg="bg-emerald-500/10" />
       </div>
 
       <div className="grid lg:grid-cols-2 gap-6">
@@ -69,7 +69,7 @@ export default function MemberAttendancePage() {
                   key={day}
                   className={`aspect-square rounded-lg flex items-center justify-center text-sm font-medium transition-all
                     ${isToday ? 'ring-2 ring-primary-500 ring-offset-1 ring-offset-[var(--bg-card)]' : ''}
-                    ${isAttended ? 'bg-green-500/15 text-green-500' : ''}
+                    ${isAttended ? 'bg-emerald-500/15 text-emerald-500' : ''}
                     ${isMissed ? 'bg-red-500/15 text-red-500' : ''}
                     ${isFuture ? 'text-[var(--text-tertiary)] opacity-40' : ''}
                     ${!isAttended && !isMissed && !isFuture ? 'text-[var(--text-secondary)]' : ''}
@@ -82,7 +82,7 @@ export default function MemberAttendancePage() {
           </div>
           {/* Legend */}
           <div className="flex items-center gap-4 mt-4 pt-3 border-t border-[var(--border-color)]">
-            <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded bg-green-500/20 border border-green-500/40" /><span className="text-xs text-[var(--text-tertiary)]">Attended</span></div>
+            <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded bg-emerald-500/20 border border-green-500/40" /><span className="text-xs text-[var(--text-tertiary)]">Attended</span></div>
             <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded bg-red-500/20 border border-red-500/40" /><span className="text-xs text-[var(--text-tertiary)]">Missed</span></div>
             <div className="flex items-center gap-1.5"><div className="w-3 h-3 rounded ring-2 ring-primary-500" /><span className="text-xs text-[var(--text-tertiary)]">Today</span></div>
           </div>
@@ -97,7 +97,7 @@ export default function MemberAttendancePage() {
               <XAxis dataKey="day" stroke="var(--text-tertiary)" fontSize={12} />
               <YAxis stroke="var(--text-tertiary)" fontSize={12} allowDecimals={false} />
               <Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} />
-              <Bar dataKey="visits" fill="#a855f7" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="visits" fill="#FFD700" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </Card>
@@ -110,8 +110,8 @@ export default function MemberAttendancePage() {
           {recentCheckins.map((c, i) => (
             <div key={i} className="flex items-center justify-between py-3 px-4 bg-[var(--bg-secondary)] rounded-lg hover:bg-[var(--hover-bg)] transition-colors">
               <div className="flex items-center gap-4">
-                <div className="w-10 h-10 rounded-lg bg-green-500/10 flex items-center justify-center">
-                  <CalendarCheck size={18} className="text-green-500" />
+                <div className="w-10 h-10 rounded-lg bg-emerald-500/10 flex items-center justify-center">
+                  <CalendarCheck size={18} className="text-emerald-500" />
                 </div>
                 <div>
                   <p className="text-sm font-medium text-[var(--text-primary)]">{c.date}</p>

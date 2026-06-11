@@ -34,16 +34,16 @@ export default function MemberProgressPage() {
 
       <div className="grid lg:grid-cols-2 gap-6">
         <Card>
-          <div className="flex items-center justify-between mb-4"><h3 className="font-semibold text-[var(--text-primary)]">Weight Trend</h3><div className="flex items-center gap-1 text-green-500 text-sm"><TrendingDown size={16} /> {(member.weight[0] - member.weight[member.weight.length - 1]).toFixed(1)} kg</div></div>
+          <div className="flex items-center justify-between mb-4"><h3 className="font-semibold text-[var(--text-primary)]">Weight Trend</h3><div className="flex items-center gap-1 text-emerald-500 text-sm"><TrendingDown size={16} /> {(member.weight[0] - member.weight[member.weight.length - 1]).toFixed(1)} kg</div></div>
           <ResponsiveContainer width="100%" height={220}>
-            <LineChart data={weightData}><CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" /><XAxis dataKey="week" stroke="var(--text-tertiary)" fontSize={12} /><YAxis stroke="var(--text-tertiary)" fontSize={12} domain={['dataMin - 1', 'dataMax + 1']} /><Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} /><Line type="monotone" dataKey="weight" stroke="#f97316" strokeWidth={2} dot={{ fill: '#f97316' }} /></LineChart>
+            <LineChart data={weightData}><CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" /><XAxis dataKey="week" stroke="var(--text-tertiary)" fontSize={12} /><YAxis stroke="var(--text-tertiary)" fontSize={12} domain={['dataMin - 1', 'dataMax + 1']} /><Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} /><Line type="monotone" dataKey="weight" stroke="#06b6d4" strokeWidth={2} dot={{ fill: '#06b6d4' }} /></LineChart>
           </ResponsiveContainer>
         </Card>
 
         <Card>
-          <div className="flex items-center justify-between mb-4"><h3 className="font-semibold text-[var(--text-primary)]">Body Fat %</h3><div className="flex items-center gap-1 text-green-500 text-sm"><TrendingDown size={16} /> {(member.bodyFat[0] - member.bodyFat[member.bodyFat.length - 1]).toFixed(1)}%</div></div>
+          <div className="flex items-center justify-between mb-4"><h3 className="font-semibold text-[var(--text-primary)]">Body Fat %</h3><div className="flex items-center gap-1 text-emerald-500 text-sm"><TrendingDown size={16} /> {(member.bodyFat[0] - member.bodyFat[member.bodyFat.length - 1]).toFixed(1)}%</div></div>
           <ResponsiveContainer width="100%" height={220}>
-            <LineChart data={fatData}><CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" /><XAxis dataKey="week" stroke="var(--text-tertiary)" fontSize={12} /><YAxis stroke="var(--text-tertiary)" fontSize={12} domain={['dataMin - 1', 'dataMax + 1']} /><Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} /><Line type="monotone" dataKey="fat" stroke="#a855f7" strokeWidth={2} dot={{ fill: '#a855f7' }} /></LineChart>
+            <LineChart data={fatData}><CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" /><XAxis dataKey="week" stroke="var(--text-tertiary)" fontSize={12} /><YAxis stroke="var(--text-tertiary)" fontSize={12} domain={['dataMin - 1', 'dataMax + 1']} /><Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} /><Line type="monotone" dataKey="fat" stroke="#6366f1" strokeWidth={2} dot={{ fill: '#6366f1' }} /></LineChart>
           </ResponsiveContainer>
         </Card>
       </div>
@@ -52,8 +52,8 @@ export default function MemberProgressPage() {
         <h3 className="font-semibold text-[var(--text-primary)] mb-4">Body Metrics - {member.name}</h3>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
           {[
-            { l: 'Current Weight', v: `${member.weight[member.weight.length - 1]} kg`, icon: <TrendingDown size={16} className="text-green-500" /> },
-            { l: 'Body Fat', v: `${member.bodyFat[member.bodyFat.length - 1]}%`, icon: <TrendingDown size={16} className="text-green-500" /> },
+            { l: 'Current Weight', v: `${member.weight[member.weight.length - 1]} kg`, icon: <TrendingDown size={16} className="text-emerald-500" /> },
+            { l: 'Body Fat', v: `${member.bodyFat[member.bodyFat.length - 1]}%`, icon: <TrendingDown size={16} className="text-emerald-500" /> },
             { l: 'Progress', v: `${member.progress}%`, icon: <TrendingUp size={16} className="text-primary-500" /> },
             { l: 'Plan', v: member.plan, icon: null },
           ].map(m => (

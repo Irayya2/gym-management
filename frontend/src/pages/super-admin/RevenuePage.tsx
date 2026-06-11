@@ -10,8 +10,8 @@ const monthlyRevenue = [
 ];
 
 const planDistribution = [
-  { name: 'Starter', value: 180, color: '#f97316' },
-  { name: 'Professional', value: 195, color: '#a855f7' },
+  { name: 'Starter', value: 180, color: '#06b6d4' },
+  { name: 'Professional', value: 195, color: '#6366f1' },
   { name: 'Enterprise', value: 81, color: '#3b82f6' },
 ];
 
@@ -40,7 +40,7 @@ export default function RevenuePage() {
       {/* Stats Row */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { label: 'Total Revenue', value: '₹48.3M', change: '+12.5%', icon: <DollarSign size={20} />, color: 'text-green-500', bg: 'bg-green-500/10' },
+          { label: 'Total Revenue', value: '₹48.3M', change: '+12.5%', icon: <DollarSign size={20} />, color: 'text-emerald-500', bg: 'bg-emerald-500/10' },
           { label: 'MRR', value: '₹4.83M', change: '+5.8%', icon: <TrendingUp size={20} />, color: 'text-primary-500', bg: 'bg-primary-500/10' },
           { label: 'Avg Revenue/Gym', value: '₹10,541', change: '+3.2%', icon: <ArrowUpRight size={20} />, color: 'text-accent-500', bg: 'bg-accent-500/10' },
           { label: 'Churn Rate', value: '2.1%', change: '-0.3%', icon: <TrendingUp size={20} />, color: 'text-blue-500', bg: 'bg-blue-500/10' },
@@ -67,15 +67,15 @@ export default function RevenuePage() {
             <AreaChart data={monthlyRevenue}>
               <defs>
                 <linearGradient id="revGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#f97316" stopOpacity={0.3}/>
-                  <stop offset="95%" stopColor="#f97316" stopOpacity={0}/>
+                  <stop offset="5%" stopColor="#06b6d4" stopOpacity={0.3}/>
+                  <stop offset="95%" stopColor="#06b6d4" stopOpacity={0}/>
                 </linearGradient>
               </defs>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-color)" />
               <XAxis dataKey="month" stroke="var(--text-tertiary)" fontSize={12} />
               <YAxis stroke="var(--text-tertiary)" fontSize={12} tickFormatter={v => `₹${(v/100000).toFixed(1)}L`} />
               <Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} />
-              <Area type="monotone" dataKey="revenue" stroke="#f97316" fillOpacity={1} fill="url(#revGrad)" strokeWidth={2} />
+              <Area type="monotone" dataKey="revenue" stroke="#06b6d4" fillOpacity={1} fill="url(#revGrad)" strokeWidth={2} />
             </AreaChart>
           </ResponsiveContainer>
         </Card>
@@ -122,7 +122,7 @@ export default function RevenuePage() {
                     <Badge variant="info">{g.plan}</Badge>
                   </div>
                 </div>
-                <p className="text-sm font-semibold text-green-500">₹{(g.revenue/100000).toFixed(1)}L/mo</p>
+                <p className="text-sm font-semibold text-emerald-500">₹{(g.revenue/100000).toFixed(1)}L/mo</p>
               </div>
             ))}
           </div>

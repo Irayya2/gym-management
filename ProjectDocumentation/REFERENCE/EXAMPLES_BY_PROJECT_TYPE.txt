@@ -1,0 +1,271 @@
+================================================================================
+EXAMPLES BY PROJECT TYPE — BICEPS GYM MANAGEMENT PLATFORM
+================================================================================
+Real extracted examples from YOUR project to show expected AI output format.
+================================================================================
+
+================================================================================
+EXAMPLE 1: PROJECT OVERVIEW (Expected Output)
+================================================================================
+
+Project Name: BICEPS Gym Management Platform
+Project Type: Multi-role SaaS Web Application
+Domain: Fitness / Gym Industry
+
+Purpose:
+BICEPS is a comprehensive gym management platform that enables gym owners, 
+trainers, staff, and members to collaborate through role-specific portals.
+The platform handles member management, class scheduling, workout/diet 
+planning, attendance tracking, payment management, and analytics.
+
+Technology Stack:
+┌─────────────┬──────────────────────────────────┐
+│ Layer       │ Technology                       │
+├─────────────┼──────────────────────────────────┤
+│ Frontend    │ React 19 + TypeScript + Vite 8   │
+│ Styling     │ TailwindCSS 4.2.2               │
+│ Routing     │ React Router DOM 7.13.1          │
+│ Charts      │ Recharts 3.8.0                   │
+│ Icons       │ Lucide React 0.577.0             │
+│ Backend     │ Python Flask 3.0.3               │
+│ Auth        │ Flask-JWT-Extended + bcrypt       │
+│ Database    │ SQLite 3                          │
+│ Email       │ Flask-Mail (Gmail SMTP)           │
+│ Rate Limit  │ Flask-Limiter                     │
+└─────────────┴──────────────────────────────────┘
+
+Key Features:
+1. Multi-role authentication with admin approval workflow
+2. 4 role-specific dashboards (Super Admin, Gym Admin, Trainer, Member)
+3. Member & subscription management with billing tracking
+4. Class scheduling and booking system
+5. Workout plan creator with exercise library
+6. Diet plan management
+7. Progress tracking (weight, body fat, BMI, muscle mass)
+8. Attendance tracking (check-in/check-out)
+9. Revenue analytics with charts
+10. Light/Dark theme with glassmorphism design
+11. Email notifications (approval, rejection, password setup)
+12. Rate-limited login (5/min) with JWT tokens
+
+================================================================================
+EXAMPLE 2: DATABASE SCHEMA (Expected Output)
+================================================================================
+
+TABLE: users
+Purpose: Stores all system users with role-based access
+
+┌──────────────┬───────────┬─────────────────────────────────────────────┐
+│ Column       │ Type      │ Constraints                                 │
+├──────────────┼───────────┼─────────────────────────────────────────────┤
+│ id           │ INTEGER   │ PRIMARY KEY AUTOINCREMENT                   │
+│ name         │ TEXT      │ NOT NULL                                    │
+│ email        │ TEXT      │ UNIQUE NOT NULL                             │
+│ password_hash│ TEXT      │ NOT NULL                                    │
+│ role         │ TEXT      │ NOT NULL, CHECK IN (SUPER_ADMIN,            │
+│              │           │   GYM_ADMIN, TRAINER, STAFF, MEMBER,        │
+│              │           │   GYM_WORKER, BUILDER)                      │
+│ status       │ TEXT      │ NOT NULL DEFAULT 'PENDING',                 │
+│              │           │   CHECK IN (PENDING, ACTIVE, REJECTED)      │
+│ created_at   │ TIMESTAMP │ DEFAULT CURRENT_TIMESTAMP                   │
+└──────────────┴───────────┴─────────────────────────────────────────────┘
+
+TABLE: gyms
+┌──────────────┬───────────┬─────────────────────────────────────────────┐
+│ Column       │ Type      │ Constraints                                 │
+├──────────────┼───────────┼─────────────────────────────────────────────┤
+│ id           │ INTEGER   │ PRIMARY KEY AUTOINCREMENT                   │
+│ name         │ TEXT      │ NOT NULL                                    │
+│ owner_id     │ INTEGER   │ NOT NULL, FK → users(id)                    │
+│ status       │ TEXT      │ DEFAULT 'ACTIVE'                            │
+│ created_at   │ TIMESTAMP │ DEFAULT CURRENT_TIMESTAMP                   │
+└──────────────┴───────────┴─────────────────────────────────────────────┘
+
+TABLE: classes
+┌──────────────┬──────────┬──────────────────────────────────────────────┐
+│ Column       │ Type     │ Constraints                                  │
+├──────────────┼──────────┼──────────────────────────────────────────────┤
+│ id           │ INTEGER  │ PRIMARY KEY AUTOINCREMENT                    │
+│ branch_id    │ INTEGER  │ NOT NULL, FK → branches(id)                  │
+│ trainer_id   │ INTEGER  │ NOT NULL, FK → users(id)                     │
+│ name         │ TEXT     │ NOT NULL                                     │
+│ description  │ TEXT     │                                              │
+│ schedule_time│ DATETIME │ NOT NULL                                     │
+│ capacity     │ INTEGER  │ NOT NULL                                     │
+└──────────────┴──────────┴──────────────────────────────────────────────┘
+
+RELATIONSHIPS:
+- users (1) ──→ (N) gyms           [owner_id]
+- gyms (1) ──→ (N) branches        [gym_id]
+- gyms (1) ──→ (N) gym_members     [gym_id]
+- users (1) ──→ (N) gym_members    [user_id]
+- users (1) ──→ (N) workouts       [member_id, trainer_id]
+- users (1) ──→ (N) diet_plans     [member_id, trainer_id]
+- branches (1) ──→ (N) classes     [branch_id]
+- users (1) ──→ (N) classes        [trainer_id]
+- classes (1) ──→ (N) class_bookings [class_id]
+
+================================================================================
+EXAMPLE 3: API ENDPOINTS (Expected Output)
+================================================================================
+
+┌────────┬─────────────────────────────────────┬──────────────┬──────────────┐
+│ Method │ Endpoint                            │ Auth Required│ Role         │
+├────────┼─────────────────────────────────────┼──────────────┼──────────────┤
+│ GET    │ /api/health                         │ No           │ Public       │
+│ POST   │ /api/auth/login                     │ No           │ Public       │
+│ POST   │ /api/auth/register                  │ No           │ Public       │
+│ GET    │ /api/me                             │ Yes (JWT)    │ Any          │
+│ POST   │ /set-password                       │ No (Token)   │ Public       │
+│ GET    │ /api/super-admin/gyms               │ Yes (JWT)    │ SUPER_ADMIN  │
+│ GET    │ /api/super-admin/users              │ Yes (JWT)    │ SUPER_ADMIN  │
+│ GET    │ /api/super-admin/pending-users      │ Yes (JWT)    │ SUPER_ADMIN  │
+│ POST   │ /api/super-admin/users/:id/approve  │ Yes (JWT)    │ SUPER_ADMIN  │
+│ POST   │ /api/super-admin/users/:id/reject   │ Yes (JWT)    │ SUPER_ADMIN  │
+│ GET    │ /api/gym-admin/members              │ No*          │ GYM_ADMIN    │
+│ GET    │ /api/gym-admin/branches             │ No*          │ GYM_ADMIN    │
+│ POST   │ /api/gym-admin/branches             │ No*          │ GYM_ADMIN    │
+│ GET    │ /api/member/profile/:id             │ No*          │ MEMBER       │
+│ POST   │ /api/trainer/workouts               │ No*          │ TRAINER      │
+└────────┴─────────────────────────────────────┴──────────────┴──────────────┘
+* Missing auth middleware — potential security improvement area
+
+SAMPLE LOGIN REQUEST:
+POST /api/auth/login
+Content-Type: application/json
+
+Request:
+{
+  "email": "admin@gym.com",
+  "password": "password"
+}
+
+Success Response (200):
+{
+  "message": "Login successful",
+  "access_token": "eyJhbGciOiJIUzI1NiIs...",
+  "user": {
+    "id": 1,
+    "name": "Admin User",
+    "email": "admin@gym.com",
+    "role": "SUPER_ADMIN"
+  }
+}
+
+Error Response (401):
+{ "message": "Invalid credentials" }
+
+Pending Response (403):
+{ "message": "Your account is pending approval.", "status": "pending" }
+
+================================================================================
+EXAMPLE 4: FRONTEND PAGES (Expected Output)
+================================================================================
+
+PUBLIC PAGES (6):
+┌─────────────────┬────────────┬─────────────────────────────────────────┐
+│ Page            │ Route      │ Key Sections                            │
+├─────────────────┼────────────┼─────────────────────────────────────────┤
+│ Home            │ /          │ Hero video, Stats, Features, How It     │
+│                 │            │ Works, Benefits, Testimonials, Pricing  │
+│ About           │ /about     │ Company info, Team, Mission             │
+│ Features        │ /features  │ 6 feature cards with icons              │
+│ Pricing         │ /pricing   │ 3-tier plans (₹2,399/₹6,557/₹16,517) │
+│ Trainers        │ /trainers  │ Trainer profiles                       │
+│ Contact         │ /contact   │ Contact form                           │
+└─────────────────┴────────────┴─────────────────────────────────────────┘
+
+SUPER ADMIN PORTAL (7):
+┌─────────────────────┬──────────────────────┬───────────────────────────┐
+│ Page                │ Route                │ Key Features              │
+├─────────────────────┼──────────────────────┼───────────────────────────┤
+│ Dashboard           │ /super-admin         │ Revenue/Growth charts,    │
+│                     │                      │ Recent gym registrations  │
+│ Gym Organizations   │ /super-admin/gyms    │ Gym CRUD                 │
+│ User Management     │ /super-admin/users   │ Search, Filter, Approve/ │
+│                     │                      │ Reject with role assign   │
+│ Pending Users       │ /super-admin/pending │ Pending approval queue    │
+│ Subscription Plans  │ /super-admin/plans   │ Plan CRUD                │
+│ Revenue Analytics   │ /super-admin/revenue │ Charts and reports       │
+│ System Settings     │ /super-admin/settings│ Platform configuration   │
+└─────────────────────┴──────────────────────┴───────────────────────────┘
+
+================================================================================
+EXAMPLE 5: UI COMPONENTS (Expected Output)
+================================================================================
+
+COMPONENT: Button
+Props: children, variant, size, className, onClick, type, disabled, fullWidth
+Variants: primary | secondary | outline | ghost | danger
+Sizes: sm (px-3 py-1.5) | md (px-5 py-2.5) | lg (px-7 py-3)
+Usage: <Button variant="primary" size="lg" fullWidth>Submit</Button>
+
+COMPONENT: DataTable<T>
+Props: columns (Column<T>[]), data (T[]), onRowClick
+Column Definition: { key: string, header: string, render?: (item: T) => ReactNode }
+Features: Generic typed, custom cell renderers, hover rows
+Usage: <DataTable columns={columns} data={users} />
+
+COMPONENT: Modal
+Props: isOpen, onClose, title, children, size
+Sizes: sm (max-w-sm) | md (max-w-lg) | lg (max-w-2xl)
+Features: Backdrop blur, click-outside-close, fade animation
+
+================================================================================
+EXAMPLE 6: AUTHENTICATION FLOW (Expected Output)
+================================================================================
+
+LOGIN FLOW:
+┌──────────┐    POST /api/auth/login    ┌──────────┐
+│  Login   │ ──────────────────────────→ │  Flask   │
+│  Page    │    {email, password}        │  Server  │
+└──────────┘                             └────┬─────┘
+     ↑                                        │
+     │   {access_token, user: {role}}         │ Check password_hash
+     │ ←──────────────────────────────────────┘ (scrypt or bcrypt)
+     │
+     ↓ Save to localStorage('biceps-user')
+┌──────────────────────────────────────┐
+│ Role-based redirect:                  │
+│ SUPER_ADMIN → /super-admin           │
+│ GYM_ADMIN   → /gym-admin             │
+│ TRAINER     → /trainer                │
+│ MEMBER      → /member                 │
+└──────────────────────────────────────┘
+
+REGISTRATION → APPROVAL FLOW:
+User registers → status = PENDING → Super Admin notified via email
+→ Super Admin approves (assigns role) → status = ACTIVE → User notified
+→ OR Super Admin rejects (with reason) → status = REJECTED → User notified
+
+================================================================================
+EXAMPLE 7: DESIGN SYSTEM (Expected Output)
+================================================================================
+
+COLOR PALETTE:
+Primary Red:  #FF4D4D (50: #fff0f0 → 900: #992a2a)
+Accent Gold:  #FFD700 (50: #fffce0 → 900: #998100)
+Success:      #10b981
+Warning:      #f59e0b
+Danger:       #ef4444
+Dark Base:    #1A1A1A (50: #f7f7f7 → 950: #050505)
+
+LIGHT MODE:                      DARK MODE:
+--bg-primary: #FFFFFF            --bg-primary: #0d0d0d
+--bg-secondary: #F9F9F9          --bg-secondary: #1A1A1A
+--text-primary: #1A1A1A          --text-primary: #F0F0F0
+--border-color: #E5E5E5          --border-color: #2a2a2a
+
+ANIMATIONS (10 types):
+fadeIn, slideUp, slideRight, float, pulseGlow, gradientShift,
+shimmer, countUp, heroFadeSlideUp, heroProgressBar
+
+EFFECTS:
+- Glassmorphism: backdrop-filter blur(12px)
+- Gradient Text: linear-gradient(135deg, #FF4D4D, #FFD700)
+- Hover Glow: box-shadow with translateY(-4px)
+- Premium Card: translateY(-6px) with radial gradient overlay
+
+================================================================================
+END OF EXAMPLES
+================================================================================

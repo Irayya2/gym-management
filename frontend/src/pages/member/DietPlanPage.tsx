@@ -4,8 +4,8 @@ import { Apple, Droplets, Flame, Beef, Wheat, Egg, Plus, Minus, Coffee, Sun, Moo
 
 // ── Daily Macro Targets ──────────────────────────────
 const macros = {
-  calories: { current: 1680, target: 2200, color: '#f97316' },
-  protein: { current: 130, target: 160, unit: 'g', color: '#ef4444' },
+  calories: { current: 1680, target: 2200, color: '#06b6d4' },
+  protein: { current: 130, target: 160, unit: 'g', color: '#6366f1' },
   carbs: { current: 185, target: 250, unit: 'g', color: '#3b82f6' },
   fat: { current: 52, target: 70, unit: 'g', color: '#eab308' },
 };
@@ -108,7 +108,7 @@ export default function DietPlanPage() {
             { icon: <Flame size={16} />, label: 'Calories', val: `${macros.calories.current}/${macros.calories.target}`, c: 'text-primary-500' },
             { icon: <Beef size={16} />, label: 'Protein', val: `${macros.protein.current}/${macros.protein.target}g`, c: 'text-red-500' },
             { icon: <Wheat size={16} />, label: 'Carbs', val: `${macros.carbs.current}/${macros.carbs.target}g`, c: 'text-blue-500' },
-            { icon: <Egg size={16} />, label: 'Fat', val: `${macros.fat.current}/${macros.fat.target}g`, c: 'text-yellow-500' },
+            { icon: <Egg size={16} />, label: 'Fat', val: `${macros.fat.current}/${macros.fat.target}g`, c: 'text-amber-500' },
           ].map(m => (
             <div key={m.label} className="text-center">
               <div className={`${m.c} flex justify-center mb-1`}>{m.icon}</div>
@@ -126,7 +126,7 @@ export default function DietPlanPage() {
           <Card key={mi} className={meal.completed ? 'border-green-500/20' : ''}>
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-3">
-                <div className={`p-2 rounded-lg ${meal.completed ? 'bg-green-500/10 text-green-500' : 'bg-primary-500/10 text-primary-500'}`}>{meal.icon}</div>
+                <div className={`p-2 rounded-lg ${meal.completed ? 'bg-emerald-500/10 text-emerald-500' : 'bg-primary-500/10 text-primary-500'}`}>{meal.icon}</div>
                 <div>
                   <h4 className="font-semibold text-[var(--text-primary)]">{meal.name}</h4>
                   <p className="text-xs text-[var(--text-tertiary)]">{meal.time}</p>

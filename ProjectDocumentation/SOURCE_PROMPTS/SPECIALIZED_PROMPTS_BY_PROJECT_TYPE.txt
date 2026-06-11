@@ -1,0 +1,578 @@
+================================================================================
+SPECIALIZED PROMPTS BY PROJECT TYPE
+================================================================================
+Pre-built, tailored prompts for analyzing specific types of projects.
+Choose the one that matches your project type for targeted documentation.
+================================================================================
+
+================================================================================
+TYPE 1: WEB APPLICATION (Full-Stack) — ★ YOUR PROJECT TYPE ★
+================================================================================
+
+PROMPT FOR: BICEPS GYM MANAGEMENT PLATFORM
+(React + TypeScript + Vite Frontend | Python Flask Backend | SQLite Database)
+
+---BEGIN PROMPT---
+
+You are analyzing a full-stack web application. Please provide complete 
+documentation covering ALL the following areas. Be thorough and use the 
+actual code to generate accurate details.
+
+PROJECT CONTEXT:
+- Name: BICEPS Gym Management Platform
+- Type: Multi-role SaaS Gym Management Web Application
+- Frontend: React 19 + TypeScript + Vite 8 + TailwindCSS 4
+- Backend: Python Flask 3.0.3 REST API
+- Database: SQLite 3 with 17 tables
+- Authentication: JWT (Flask-JWT-Extended) with RBAC
+- Roles: SUPER_ADMIN, GYM_ADMIN, TRAINER, STAFF, MEMBER, GYM_WORKER, BUILDER
+- Total Pages/Screens: 38
+
+Please extract and document:
+
+1. COMPLETE FILE STRUCTURE
+   - Full directory tree with file descriptions
+   - File sizes and line counts
+   - Module organization
+
+2. DATABASE SCHEMA (from schema.sql)
+   - All 17 tables with complete column definitions
+   - Data types and constraints (CHECK, NOT NULL, UNIQUE, DEFAULT)
+   - Primary keys and foreign keys
+   - Table relationships (1:1, 1:N, M:N)
+   - ER diagram description (text format)
+
+3. REST API DOCUMENTATION (from app.py)
+   - All endpoints with HTTP methods
+   - Route decorators and aliases
+   - Request/response JSON formats
+   - Authentication requirements per endpoint
+   - Role restrictions (@role_required decorators)
+   - Rate limiting rules
+   - Error response formats
+
+4. FRONTEND ARCHITECTURE
+   - Routing structure (from App.tsx)
+   - All 38 pages organized by role/section
+   - Reusable UI component library (13 components)
+   - Layout system (Public + Dashboard)
+   - State management approach
+   - Theme system (Light/Dark mode)
+   - Design system (colors, typography, effects, animations)
+
+5. AUTHENTICATION & AUTHORIZATION FLOW
+   - Login flow (email/password → JWT → role-based redirect)
+   - Registration flow (register → PENDING → admin approval → ACTIVE)
+   - Password setup flow (token-based via email)
+   - Session management (localStorage)
+   - Protected route mechanism
+   - Role-based access control
+
+6. DATA FLOW DIAGRAMS
+   - DFD Level 0 (Context)
+   - DFD Level 1 (Main processes)
+   - DFD Level 2 (Detailed per module)
+
+7. FUNCTIONAL REQUIREMENTS (12 major categories)
+   - List each requirement with acceptance criteria
+   - Map requirements to implementing files
+
+8. NON-FUNCTIONAL REQUIREMENTS
+   - Performance, Security, Usability, Scalability
+
+9. DESIGN SYSTEM SPECIFICATION
+   - Complete color palette with hex codes
+   - Typography (fonts, weights, sizes)
+   - Component variants
+   - Animation catalog
+   - Glass effects and gradients
+
+10. SECURITY ANALYSIS
+    - Authentication mechanisms
+    - Authorization patterns
+    - Password hashing strategies
+    - Rate limiting configuration
+    - CORS policy
+    - Vulnerability considerations
+
+11. DEPLOYMENT & CONFIGURATION
+    - Environment variables
+    - LocalStorage keys
+    - Build commands
+    - Server startup
+
+12. TESTING & SAMPLE DATA
+    - Default user accounts
+    - Seeded data
+    - Test scenarios
+
+---END PROMPT---
+
+================================================================================
+TYPE 2: MOBILE APPLICATION (React Native / Flutter)
+================================================================================
+
+---BEGIN PROMPT---
+
+You are analyzing a mobile application project. Please provide complete 
+documentation covering ALL the following areas:
+
+1. APP OVERVIEW
+   - App name, platform (iOS/Android/Cross-platform)
+   - Framework and version
+   - Target audience
+   - App store category
+
+2. COMPLETE FILE STRUCTURE
+   - Full directory tree
+   - Module organization
+   - Asset management
+
+3. SCREENS & NAVIGATION
+   - All screens/views listed
+   - Navigation flow diagram
+   - Bottom tab configuration
+   - Stack navigator structure
+   - Deep linking support
+
+4. STATE MANAGEMENT
+   - State management solution used
+   - Store structure
+   - Actions/Reducers/Slices
+   - Async state handling
+
+5. API INTEGRATION
+   - All API endpoints consumed
+   - Request/response formats
+   - Error handling
+   - Offline support
+
+6. DATABASE (LOCAL)
+   - Local storage solution
+   - Schema/models
+   - Migration strategy
+   - Caching strategy
+
+7. UI COMPONENTS
+   - Reusable component library
+   - Design system
+   - Theme configuration
+   - Responsive breakpoints
+
+8. AUTHENTICATION
+   - Login flow
+   - Token management
+   - Biometric support
+   - Social login
+
+9. PUSH NOTIFICATIONS
+   - Notification types
+   - Handling logic
+   - Permission management
+
+10. PERMISSIONS
+    - Required device permissions
+    - Permission handling flow
+    - Fallback behaviors
+
+11. TESTING
+    - Unit test coverage
+    - Integration tests
+    - E2E test scenarios
+
+12. DEPLOYMENT
+    - Build configuration
+    - Environment management
+    - App store requirements
+    - Version management
+
+---END PROMPT---
+
+================================================================================
+TYPE 3: DATA SCIENCE / MACHINE LEARNING PROJECT
+================================================================================
+
+---BEGIN PROMPT---
+
+You are analyzing a Data Science / Machine Learning project. Please provide 
+complete documentation covering ALL the following areas:
+
+1. PROJECT OVERVIEW
+   - Problem statement
+   - Objective and hypothesis
+   - Dataset description
+   - Success metrics
+
+2. DATA PIPELINE
+   - Data sources
+   - Data collection methods
+   - Data cleaning steps
+   - Feature engineering
+   - Data transformations
+   - Missing value handling
+
+3. EXPLORATORY DATA ANALYSIS
+   - Statistical summaries
+   - Distribution analysis
+   - Correlation analysis
+   - Visualization catalog
+   - Key insights discovered
+
+4. MODEL ARCHITECTURE
+   - Algorithm(s) used
+   - Model parameters
+   - Hyperparameter tuning
+   - Cross-validation strategy
+   - Training pipeline
+
+5. FEATURE ENGINEERING
+   - Feature list with descriptions
+   - Feature selection methods
+   - Feature importance ranking
+   - Derived features
+
+6. MODEL EVALUATION
+   - Metrics used (accuracy, precision, recall, F1, AUC)
+   - Confusion matrix
+   - ROC curves
+   - Model comparison
+   - Overfitting analysis
+
+7. DEPENDENCIES & ENVIRONMENT
+   - Python packages
+   - Hardware requirements
+   - GPU/CPU requirements
+   - Docker configuration
+
+8. NOTEBOOKS & SCRIPTS
+   - Notebook descriptions
+   - Script purposes
+   - Pipeline orchestration
+
+9. RESULTS & FINDINGS
+   - Key results
+   - Visualizations
+   - Business implications
+   - Limitations
+
+10. DEPLOYMENT
+    - Model serving method
+    - API endpoints
+    - Monitoring setup
+    - Retraining strategy
+
+---END PROMPT---
+
+================================================================================
+TYPE 4: ENTERPRISE APPLICATION (ERP / CRM)
+================================================================================
+
+---BEGIN PROMPT---
+
+You are analyzing an Enterprise Application (ERP/CRM). Please provide 
+complete documentation covering ALL the following areas:
+
+1. SYSTEM OVERVIEW
+   - System name and purpose
+   - Business domain
+   - Key modules
+   - User roles and permissions
+   - Integration points
+
+2. MODULE BREAKDOWN
+   For each module, document:
+   - Purpose and scope
+   - Features list
+   - Data entities
+   - Business rules
+   - UI screens
+   - API endpoints
+
+3. DATABASE DESIGN
+   - Complete schema with all tables
+   - Relationships and cardinality
+   - Indexes and constraints
+   - Data dictionary
+   - Audit trail mechanism
+
+4. BUSINESS LOGIC
+   - Workflow definitions
+   - Approval processes
+   - Notification rules
+   - Calculation formulas
+   - Validation rules
+
+5. REPORTING
+   - Report types
+   - Data aggregation
+   - Dashboard components
+   - Export formats
+
+6. SECURITY
+   - RBAC implementation
+   - Data-level security
+   - Audit logging
+   - Encryption
+
+7. INTEGRATION
+   - External system connections
+   - API documentation
+   - Message queues
+   - ETL processes
+
+---END PROMPT---
+
+================================================================================
+TYPE 5: MICROSERVICES ARCHITECTURE
+================================================================================
+
+---BEGIN PROMPT---
+
+You are analyzing a Microservices Architecture project. Please provide 
+complete documentation covering ALL the following areas:
+
+1. ARCHITECTURE OVERVIEW
+   - Service catalog
+   - Communication patterns
+   - Technology stack per service
+   - Deployment topology
+
+2. SERVICE DOCUMENTATION (for each service):
+   - Service name and responsibility
+   - API endpoints
+   - Data model
+   - Dependencies
+   - Configuration
+   - Health checks
+
+3. INTER-SERVICE COMMUNICATION
+   - Synchronous (REST/gRPC)
+   - Asynchronous (Message Queue)
+   - Event-driven patterns
+   - Service mesh configuration
+
+4. DATA MANAGEMENT
+   - Database per service
+   - Data consistency patterns
+   - Saga patterns
+   - CQRS implementation
+
+5. API GATEWAY
+   - Routing rules
+   - Rate limiting
+   - Authentication/Authorization
+   - Load balancing
+
+6. CONTAINERIZATION
+   - Dockerfile per service
+   - Docker Compose configuration
+   - Kubernetes manifests
+   - Helm charts
+
+7. OBSERVABILITY
+   - Logging strategy
+   - Monitoring setup
+   - Distributed tracing
+   - Alerting rules
+
+8. CI/CD
+   - Pipeline configuration
+   - Build process
+   - Testing strategy
+   - Deployment strategy
+
+---END PROMPT---
+
+================================================================================
+TYPE 6: DATA PIPELINE / ETL PROJECT
+================================================================================
+
+---BEGIN PROMPT---
+
+You are analyzing a Data Pipeline / ETL project. Please provide 
+complete documentation covering ALL the following areas:
+
+1. PIPELINE OVERVIEW
+   - Pipeline name and purpose
+   - Data sources (list all)
+   - Data destinations (list all)
+   - Orchestration tool
+   - Schedule/frequency
+
+2. SOURCE SYSTEMS
+   - Connection details
+   - Data formats
+   - Schema descriptions
+   - Data volumes
+   - Update frequencies
+
+3. TRANSFORMATION LOGIC
+   - Transformation steps
+   - Business rules applied
+   - Data mapping
+   - Data quality checks
+   - Error handling
+
+4. DESTINATION SYSTEMS
+   - Target schema
+   - Loading strategy (full/incremental)
+   - Indexing
+   - Partitioning
+
+5. PIPELINE DAG
+   - Task dependencies
+   - Parallel execution
+   - Retry policies
+   - SLA monitoring
+
+6. DATA QUALITY
+   - Validation rules
+   - Data profiling
+   - Anomaly detection
+   - Quality metrics
+
+7. MONITORING & ALERTING
+   - Dashboard setup
+   - Alert conditions
+   - Escalation procedures
+   - Recovery playbook
+
+---END PROMPT---
+
+================================================================================
+TYPE 7: GAME DEVELOPMENT PROJECT
+================================================================================
+
+---BEGIN PROMPT---
+
+You are analyzing a Game Development project. Please provide 
+complete documentation covering ALL the following areas:
+
+1. GAME OVERVIEW
+   - Game title and genre
+   - Target platform(s)
+   - Game engine and version
+   - Core gameplay loop
+
+2. GAME DESIGN
+   - Game mechanics
+   - Level design
+   - Character/entity system
+   - Progression system
+   - Economy/rewards
+
+3. TECHNICAL ARCHITECTURE
+   - Scene management
+   - State machines
+   - Input handling
+   - Physics system
+   - Collision detection
+
+4. ASSET PIPELINE
+   - Art assets (sprites/models/textures)
+   - Audio assets
+   - Animation system
+   - Shader programs
+
+5. CODE ARCHITECTURE
+   - Script organization
+   - Component system
+   - Event system
+   - Pooling/optimization
+
+6. UI/UX
+   - Menu system
+   - HUD elements
+   - Inventory/shops
+   - Settings screens
+
+7. MULTIPLAYER (if applicable)
+   - Networking model
+   - Sync strategy
+   - Lobby system
+   - Anti-cheat
+
+8. PERFORMANCE
+   - Optimization techniques
+   - Memory management
+   - Draw calls
+   - Loading strategies
+
+---END PROMPT---
+
+================================================================================
+TYPE 8: DESKTOP APPLICATION
+================================================================================
+
+---BEGIN PROMPT---
+
+You are analyzing a Desktop Application. Please provide 
+complete documentation covering ALL the following areas:
+
+1. APPLICATION OVERVIEW
+   - Name and purpose
+   - Target OS (Windows/Mac/Linux)
+   - Framework (Electron/Qt/WPF/etc.)
+   - Architecture pattern
+
+2. WINDOW MANAGEMENT
+   - Main window layout
+   - Dialog/modal windows
+   - Menu bar structure
+   - Toolbar configuration
+   - Status bar
+
+3. DATA MANAGEMENT
+   - Local database
+   - File I/O operations
+   - Configuration storage
+   - Cache management
+
+4. UI COMPONENTS
+   - Custom widgets
+   - Layout system
+   - Theme/styling
+   - Keyboard shortcuts
+
+5. BUSINESS LOGIC
+   - Core features
+   - Processing pipelines
+   - Background tasks
+   - Plugin system
+
+6. SYSTEM INTEGRATION
+   - File system access
+   - System tray
+   - Notifications
+   - Auto-update mechanism
+
+7. PACKAGING & DISTRIBUTION
+   - Build process
+   - Installer creation
+   - Code signing
+   - Auto-update
+
+---END PROMPT---
+
+================================================================================
+WHICH TYPE MATCHES YOUR PROJECT?
+================================================================================
+
+Your project (BICEPS Gym Management Platform) is:
+→ TYPE 1: WEB APPLICATION (Full-Stack) ★
+
+This is a multi-role SaaS web application with:
+- React + TypeScript + Vite frontend (38 pages)
+- Python Flask REST API backend (17 API endpoints)
+- SQLite database (17 tables)
+- 4 user portals (Super Admin, Gym Admin, Trainer, Member)
+- JWT authentication with RBAC
+- Light/Dark theme support
+- Premium design system with glassmorphism
+
+Use the TYPE 1 prompt above for the most accurate and comprehensive
+documentation of your project.
+
+================================================================================
+END OF SPECIALIZED PROMPTS
+================================================================================

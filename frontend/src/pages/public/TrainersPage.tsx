@@ -2,6 +2,7 @@ import { Card } from '@/components/ui';
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Instagram, Twitter, Award, Star, Users, Dumbbell } from 'lucide-react';
 import heroImage1 from '@/components/ui/image1.png';
+import HeroImageCarousel from '@/components/ui/HeroImageCarousel';
 
 const trainers = [
   {
@@ -78,19 +79,13 @@ export default function TrainersPage() {
   return (
     <div ref={containerRef}>
       {/* Hero */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        <div className="absolute inset-0">
-          <img src={heroImage1} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-accent-200 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-            <Dumbbell size={14} className="text-accent-500" />
-            <span className="text-sm font-medium text-accent-600">Expert Trainers</span>
-          </div>
-          <h1 className="text-4xl lg:text-6xl font-extrabold text-dark-900 mb-6 tracking-tight">
-            Meet Our <span className="gradient-text">World-Class</span> Trainers
+      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+        <HeroImageCarousel />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-[1.1]" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4)' }}>
+            Meet Our <span className="text-amber-500">World-Class</span> Trainers
           </h1>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-200 font-medium tracking-wide max-w-2xl mx-auto" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.5)' }}>
             Our certified trainers bring passion, expertise, and personalized attention to help you achieve your fitness goals.
           </p>
         </div>
@@ -108,7 +103,7 @@ export default function TrainersPage() {
             ].map(s => (
               <div key={s.label} className="flex flex-col items-center gap-2">
                 <div className="w-10 h-10 rounded-lg bg-primary-500/10 flex items-center justify-center text-primary-500">{s.icon}</div>
-                <p className="text-2xl font-extrabold gradient-text">{s.value}</p>
+                <p className="text-2xl font-extrabold text-amber-500">{s.value}</p>
                 <p className="text-xs text-[var(--text-tertiary)] font-medium uppercase tracking-wider">{s.label}</p>
               </div>
             ))}
@@ -120,7 +115,7 @@ export default function TrainersPage() {
       <section className="py-24 bg-[var(--bg-primary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="section-heading reveal">
-            <h2 className="text-[var(--text-primary)]">Our <span className="gradient-text">Training Team</span></h2>
+            <h2 className="text-[var(--text-primary)]">Our <span className="text-amber-500">Training Team</span></h2>
             <p>Each trainer brings unique expertise and passion to help you reach your peak performance.</p>
           </div>
 
@@ -185,21 +180,7 @@ export default function TrainersPage() {
         </div>
       </section>
 
-      {/* Join CTA */}
-      <section className="py-20 bg-[var(--bg-secondary)]">
-        <div className="max-w-3xl mx-auto px-4 text-center reveal">
-          <Card className="!p-12 relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-primary-500/5 to-accent-500/5" />
-            <div className="relative">
-              <h2 className="text-2xl lg:text-3xl font-extrabold text-[var(--text-primary)] mb-4">Want to Join Our Team?</h2>
-              <p className="text-[var(--text-secondary)] mb-6 max-w-md mx-auto">We're always looking for passionate trainers who want to make a difference in people's fitness journeys.</p>
-              <a href="/contact" className="inline-flex items-center gap-2 gradient-primary text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity">
-                Apply Now <Award size={18} />
-              </a>
-            </div>
-          </Card>
-        </div>
-      </section>
+
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { ThemeProvider } from '@/contexts/ThemeContext';
 import PublicLayout from '@/layouts/PublicLayout';
 import DashboardLayout from '@/layouts/DashboardLayout';
@@ -28,6 +28,8 @@ import SAGyms from '@/pages/super-admin/GymsPage';
 import SAPlans from '@/pages/super-admin/PlansPage';
 import SARevenue from '@/pages/super-admin/RevenuePage';
 import SASettings from '@/pages/super-admin/SettingsPage';
+import SAPendingUsers from '@/pages/super-admin/PendingUsersPage';
+import SAUsers from '@/pages/super-admin/UsersPage';
 
 // Gym Admin Pages
 import GADashboard from '@/pages/gym-admin/DashboardPage';
@@ -57,10 +59,57 @@ import TrWorkoutCreator from '@/pages/trainer/WorkoutCreatorPage';
 import TrClassMgmt from '@/pages/trainer/ClassManagementPage';
 import TrDietPlanner from '@/pages/trainer/DietPlannerPage';
 
+// ---- Helper: read logged-in user from localStorage ----
+function getLoggedInUser() {
+  try {
+    const stored = localStorage.getItem('biceps-user');
+    if (stored) {
+      const parsed = JSON.parse(stored);
+      if (parsed && parsed.loggedIn) return parsed;
+    }
+  } catch { /* ignore parse errors */ }
+  return null;
+}
+
+// ---- ProtectedRoute: redirects to /login if not authenticated or wrong role ----
+function ProtectedRoute({ allowedRoles, children }: { allowedRoles: string[]; children: React.ReactNode }) {
+  const user = getLoggedInUser();
+  if (!user) {
+    return <Navigate to="/login" replace />;
+  }
+  if (!allowedRoles.includes(user.role)) {
+    return <Navigate to="/login" replace />;
+  }
+  return <>{children}</>;
+}
+
+// ---- Role label mapping ----
+function getRoleLabel(role: string): string {
+  switch (role) {
+    case 'SUPER_ADMIN': return 'Platform Admin';
+    case 'GYM_ADMIN': return 'Gym Owner';
+    case 'TRAINER': return 'Trainer';
+    case 'MEMBER': return 'Member';
+    default: return role;
+  }
+}
+
+// ---- Portal name mapping ----
+function getPortalName(role: string): string {
+  switch (role) {
+    case 'SUPER_ADMIN': return 'Super Admin';
+    case 'GYM_ADMIN': return 'Gym Admin';
+    case 'TRAINER': return 'Trainer Portal';
+    case 'MEMBER': return 'Member Portal';
+    default: return 'Dashboard';
+  }
+}
+
 // Nav configurations
 const superAdminNav = [
   { to: '/super-admin', label: 'Dashboard', icon: <LayoutDashboard size={18} /> },
   { to: '/super-admin/gyms', label: 'Gym Organizations', icon: <Building2 size={18} /> },
+  { to: '/super-admin/users', label: 'User Management', icon: <Users size={18} /> },
   { to: '/super-admin/plans', label: 'Subscription Plans', icon: <CreditCard size={18} /> },
   { to: '/super-admin/revenue', label: 'Revenue Analytics', icon: <BarChart3 size={18} /> },
   { to: '/super-admin/settings', label: 'System Settings', icon: <Settings size={18} /> },
@@ -97,20 +146,53 @@ const trainerNav = [
   { to: '/trainer/classes', label: 'Class Management', icon: <UsersRound size={18} /> },
 ];
 
+// ---- Dynamic layout components that read from localStorage ----
 function SuperAdminLayout() {
-  return <DashboardLayout navItems={superAdminNav} portalName="Super Admin" userName="Admin User" userRole="Platform Admin" />;
+  const user = getLoggedInUser();
+  return (
+    <DashboardLayout
+      navItems={superAdminNav}
+      portalName={getPortalName(user?.role || 'SUPER_ADMIN')}
+      userName={user?.name || 'Admin'}
+      userRole={getRoleLabel(user?.role || 'SUPER_ADMIN')}
+    />
+  );
 }
 
 function GymAdminLayout() {
-  return <DashboardLayout navItems={gymAdminNav} portalName="Gym Admin" userName="Sarah Chen" userRole="Gym Owner" />;
+  const user = getLoggedInUser();
+  return (
+    <DashboardLayout
+      navItems={gymAdminNav}
+      portalName={getPortalName(user?.role || 'GYM_ADMIN')}
+      userName={user?.name || 'Gym Admin'}
+      userRole={getRoleLabel(user?.role || 'GYM_ADMIN')}
+    />
+  );
 }
 
 function MemberLayout() {
-  return <DashboardLayout navItems={memberNav} portalName="Member Portal" userName="Alex Thompson" userRole="Premium Member" />;
+  const user = getLoggedInUser();
+  return (
+    <DashboardLayout
+      navItems={memberNav}
+      portalName={getPortalName(user?.role || 'MEMBER')}
+      userName={user?.name || 'Member'}
+      userRole={getRoleLabel(user?.role || 'MEMBER')}
+    />
+  );
 }
 
 function TrainerLayout() {
-  return <DashboardLayout navItems={trainerNav} portalName="Trainer Portal" userName="Chris Hemsworth" userRole="Head Trainer" />;
+  const user = getLoggedInUser();
+  return (
+    <DashboardLayout
+      navItems={trainerNav}
+      portalName={getPortalName(user?.role || 'TRAINER')}
+      userName={user?.name || 'Trainer'}
+      userRole={getRoleLabel(user?.role || 'TRAINER')}
+    />
+  );
 }
 
 export default function App() {
@@ -134,16 +216,18 @@ export default function App() {
           <Route path="/forgot-password" element={<ForgotPasswordPage />} />
 
           {/* Super Admin */}
-          <Route element={<SuperAdminLayout />}>
+          <Route element={<ProtectedRoute allowedRoles={['SUPER_ADMIN']}><SuperAdminLayout /></ProtectedRoute>}>
             <Route path="/super-admin" element={<SADashboard />} />
             <Route path="/super-admin/gyms" element={<SAGyms />} />
+            <Route path="/super-admin/pending-users" element={<SAPendingUsers />} />
+            <Route path="/super-admin/users" element={<SAUsers />} />
             <Route path="/super-admin/plans" element={<SAPlans />} />
             <Route path="/super-admin/revenue" element={<SARevenue />} />
             <Route path="/super-admin/settings" element={<SASettings />} />
           </Route>
 
           {/* Gym Admin */}
-          <Route element={<GymAdminLayout />}>
+          <Route element={<ProtectedRoute allowedRoles={['GYM_ADMIN']}><GymAdminLayout /></ProtectedRoute>}>
             <Route path="/gym-admin" element={<GADashboard />} />
             <Route path="/gym-admin/branches" element={<GABranches />} />
             <Route path="/gym-admin/members" element={<GAMembers />} />
@@ -155,7 +239,7 @@ export default function App() {
           </Route>
 
           {/* Member */}
-          <Route element={<MemberLayout />}>
+          <Route element={<ProtectedRoute allowedRoles={['MEMBER']}><MemberLayout /></ProtectedRoute>}>
             <Route path="/member" element={<MemDashboard />} />
             <Route path="/member/profile" element={<MemProfile />} />
             <Route path="/member/membership" element={<MemMembership />} />
@@ -168,7 +252,7 @@ export default function App() {
           </Route>
 
           {/* Trainer */}
-          <Route element={<TrainerLayout />}>
+          <Route element={<ProtectedRoute allowedRoles={['TRAINER']}><TrainerLayout /></ProtectedRoute>}>
             <Route path="/trainer" element={<TrDashboard />} />
             <Route path="/trainer/member-progress" element={<TrMemberProgress />} />
             <Route path="/trainer/workout-creator" element={<TrWorkoutCreator />} />

@@ -29,10 +29,10 @@ export default function ProgressPage() {
 
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
-          { l: 'Weight Lost', v: '3.5 kg', c: 'text-green-500' },
-          { l: 'Body Fat Lost', v: '2.8%', c: 'text-green-500' },
+          { l: 'Weight Lost', v: '3.5 kg', c: 'text-emerald-500' },
+          { l: 'Body Fat Lost', v: '2.8%', c: 'text-emerald-500' },
           { l: 'Workouts Done', v: '48', c: 'text-primary-500' },
-          { l: 'Streak', v: '12 days', c: 'text-yellow-500' },
+          { l: 'Streak', v: '12 days', c: 'text-amber-500' },
         ].map(s => (
           <Card key={s.l} className="text-center">
             <p className={`text-2xl font-bold ${s.c}`}>{s.v}</p>
@@ -45,7 +45,7 @@ export default function ProgressPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-[var(--text-primary)]">Weight Progress</h3>
-            <div className="flex items-center gap-1 text-green-500 text-sm"><TrendingDown size={16} />-3.5 kg</div>
+            <div className="flex items-center gap-1 text-emerald-500 text-sm"><TrendingDown size={16} />-3.5 kg</div>
           </div>
           <ResponsiveContainer width="100%" height={240}>
             <AreaChart data={weightData}>
@@ -62,7 +62,7 @@ export default function ProgressPage() {
         <Card>
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-semibold text-[var(--text-primary)]">Body Fat %</h3>
-            <div className="flex items-center gap-1 text-green-500 text-sm"><TrendingDown size={16} />-2.8%</div>
+            <div className="flex items-center gap-1 text-emerald-500 text-sm"><TrendingDown size={16} />-2.8%</div>
           </div>
           <ResponsiveContainer width="100%" height={240}>
             <LineChart data={bodyFatData}>
@@ -70,7 +70,7 @@ export default function ProgressPage() {
               <XAxis dataKey="week" stroke="var(--text-tertiary)" fontSize={12} />
               <YAxis stroke="var(--text-tertiary)" fontSize={12} domain={['dataMin - 1', 'dataMax + 1']} />
               <Tooltip contentStyle={{ backgroundColor: 'var(--bg-card)', border: '1px solid var(--border-color)', borderRadius: '8px', fontSize: '12px' }} />
-              <Line type="monotone" dataKey="fat" stroke="#a855f7" strokeWidth={2} dot={{ fill: '#a855f7' }} />
+              <Line type="monotone" dataKey="fat" stroke="#FFD700" strokeWidth={2} dot={{ fill: '#FFD700' }} />
             </LineChart>
           </ResponsiveContainer>
         </Card>

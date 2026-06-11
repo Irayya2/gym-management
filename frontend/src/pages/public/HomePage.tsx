@@ -5,49 +5,12 @@ import { useScrollReveal } from '@/hooks/useScrollReveal';
 import {
   Users, BarChart3, Calendar, CreditCard, Dumbbell, Shield,
   ArrowRight, Star, CheckCircle, Zap, Globe, Smartphone,
-  ChevronLeft, ChevronRight, Play, Sparkles, Award, Clock,
-  Heart, TrendingUp
+  Sparkles, Award, Clock, Heart, TrendingUp
 } from 'lucide-react';
 
 import heroImage1 from '@/components/ui/image1.png';
 import heroImage2 from '@/components/ui/image2.png';
-
-// ── Hero Carousel Data ───────────────────────────────
-const heroSlides = [
-  {
-    badge: 'The #1 Gym Management Platform',
-    badgeIcon: <Zap size={14} className="text-cyan-500" />,
-    title: <>Transform Your Gym Into a <span className="text-cyan-500">Powerhouse</span></>,
-    description: 'All-in-one SaaS platform to manage members, trainers, classes, payments, and analytics. Built for modern fitness businesses that demand excellence.',
-    cta: 'Start Free Trial',
-    ctaLink: '/register',
-    secondaryCta: 'Watch Demo',
-    secondaryIcon: <Play size={16} />,
-    image: heroImage1,
-  },
-  {
-    badge: 'Built for Ambitious Gyms',
-    badgeIcon: <Globe size={14} className="text-cyan-500" />,
-    title: <>Your Members. <span className="text-cyan-500">Your Growth.</span></>,
-    description: 'Boost retention by 35%, automate billing, and deliver world-class member experiences — all from a single dashboard.',
-    cta: 'View Plans',
-    ctaLink: '/pricing',
-    secondaryCta: 'Learn More',
-    secondaryIcon: <ArrowRight size={16} />,
-    image: heroImage2,
-  },
-  {
-    badge: 'Multi-Branch • Multi-Role • Multi-Device',
-    badgeIcon: <Smartphone size={14} className="text-cyan-500" />,
-    title: <>Scale Without <span className="text-cyan-500">Limits</span></>,
-    description: 'From boutique studios to nationwide chains — BICEPS scales with you. Real-time analytics, class scheduling, trainer portals and more.',
-    cta: 'Get Started Free',
-    ctaLink: '/register',
-    secondaryCta: 'See Features',
-    secondaryIcon: <ArrowRight size={16} />,
-    image: heroImage1,
-  },
-];
+import HeroVideoCarousel from '@/components/ui/HeroVideoCarousel';
 
 // ── Features Data ────────────────────────────────────
 const features = [
@@ -83,136 +46,35 @@ const steps = [
   { step: '02', title: 'Configure', desc: 'Set up your gym, add staff, and customize your dashboard.', icon: <Award size={24} /> },
   { step: '03', title: 'Launch', desc: 'Go live and start managing your gym like a pro from day one.', icon: <TrendingUp size={24} /> },
 ];
-
 export default function HomePage() {
   const containerRef = useScrollReveal();
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  const goToSlide = useCallback((index: number) => {
-    if (isTransitioning) return;
-    setIsTransitioning(true);
-    setCurrentSlide(index);
-    setTimeout(() => setIsTransitioning(false), 700);
-  }, [isTransitioning]);
-
-  const nextSlide = useCallback(() => {
-    goToSlide((currentSlide + 1) % heroSlides.length);
-  }, [currentSlide, goToSlide]);
-
-  const prevSlide = useCallback(() => {
-    goToSlide((currentSlide - 1 + heroSlides.length) % heroSlides.length);
-  }, [currentSlide, goToSlide]);
-
-  useEffect(() => {
-    const interval = setInterval(nextSlide, 6000);
-    return () => clearInterval(interval);
-  }, [nextSlide]);
-
-  const slide = heroSlides[currentSlide];
 
   return (
     <div ref={containerRef}>
       {/* ━━━ HERO SECTION WITH IMAGE BANNER ━━━ */}
-      <section className="relative overflow-hidden min-h-[90vh] flex items-center">
-        {/* Hero Background Image */}
-        <div className="absolute inset-0 hero-image-overlay">
-          <img
-            key={`hero-img-${currentSlide}`}
-            src={slide.image}
-            alt="BICEPS Gym"
-            className="w-full h-full object-cover transition-opacity duration-700"
-          />
-        </div>
+      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+        <HeroVideoCarousel />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-32 w-full">
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
           <div className="max-w-4xl mx-auto text-center">
-            {/* hero badge removed as requested */}
-
             {/* Title */}
-            <h1
-              key={`title-${currentSlide}`}
-              className="text-4xl sm:text-5xl lg:text-7xl font-bold text-cyan-500 leading-[1.1] mb-8 tracking-tight"
-              style={{ animation: 'heroFadeSlideUp 0.7s ease-out 0.1s both' }}
-            >
-              {slide.title}
+            <h1 className="text-5xl lg:text-7xl font-extrabold text-white leading-[1.1] mb-6 tracking-tight" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4)' }}>
+              Transform Your Gym Into a <span className="text-amber-500">Powerhouse</span>
             </h1>
 
             {/* Description */}
-            <p
-              key={`desc-${currentSlide}`}
-              className="text-lg lg:text-xl text-dark-600 mb-10 max-w-2xl mx-auto leading-relaxed"
-              style={{ animation: 'heroFadeSlideUp 0.7s ease-out 0.2s both' }}
-            >
-              {slide.description}
+            <p className="text-xl text-slate-200 font-medium tracking-wide mb-10 max-w-2xl mx-auto" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.5)' }}>
+              Powering next-gen gyms
             </p>
 
             {/* CTAs */}
-            <div
-              key={`cta-${currentSlide}`}
-              className="flex flex-col sm:flex-row items-center justify-center gap-4"
-              style={{ animation: 'heroFadeSlideUp 0.7s ease-out 0.3s both' }}
-            >
-              <Link to={slide.ctaLink}>
-                <Button size="lg" className="gap-2 px-8 text-base shadow-lg shadow-primary-500/25">
-                  {slide.cta} <ArrowRight size={18} />
-                </Button>
-              </Link>
-              <Link to="/features">
-                <Button variant="outline" size="lg" className="gap-2 border-dark-300 text-dark-800 hover:bg-dark-100 px-8 text-base">
-                  {slide.secondaryIcon} {slide.secondaryCta}
+            <div className="flex justify-center">
+              <Link to="/register">
+                <Button size="lg" className="px-12 py-6 text-lg tracking-wide rounded-full shadow-2xl">
+                  Start Free Trial
                 </Button>
               </Link>
             </div>
-
-            <p
-              key={`sub-${currentSlide}`}
-              className="text-sm text-dark-500 mt-6"
-              style={{ animation: 'heroFadeSlideUp 0.7s ease-out 0.4s both' }}
-            >
-              ✦ No credit card required · 14-day free trial · Cancel anytime
-            </p>
-          </div>
-
-          {/* Slide Navigation */}
-          <button
-            onClick={prevSlide}
-            className="absolute left-4 lg:left-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm border border-dark-200 flex items-center justify-center text-dark-500 hover:text-dark-900 hover:bg-white hover:shadow-lg transition-all cursor-pointer hover:scale-110"
-            aria-label="Previous slide"
-          >
-            <ChevronLeft size={20} />
-          </button>
-          <button
-            onClick={nextSlide}
-            className="absolute right-4 lg:right-8 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/80 backdrop-blur-sm border border-dark-200 flex items-center justify-center text-dark-500 hover:text-dark-900 hover:bg-white hover:shadow-lg transition-all cursor-pointer hover:scale-110"
-            aria-label="Next slide"
-          >
-            <ChevronRight size={20} />
-          </button>
-
-          {/* Indicators */}
-          <div className="flex items-center justify-center gap-2 mt-12">
-            {heroSlides.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => goToSlide(i)}
-                className={`transition-all duration-500 rounded-full cursor-pointer ${
-                  i === currentSlide
-                    ? 'w-10 h-2.5 bg-gradient-to-r from-primary-500 to-accent-500'
-                    : 'w-2.5 h-2.5 bg-dark-300 hover:bg-dark-400'
-                }`}
-                aria-label={`Go to slide ${i + 1}`}
-              />
-            ))}
-          </div>
-
-          {/* Progress */}
-          <div className="max-w-xs mx-auto mt-4 h-0.5 bg-dark-200 rounded-full overflow-hidden">
-            <div
-              key={`progress-${currentSlide}`}
-              className="h-full bg-gradient-to-r from-primary-500 to-accent-500 rounded-full"
-              style={{ animation: 'heroProgressBar 6s linear both' }}
-            />
           </div>
         </div>
       </section>
@@ -412,30 +274,30 @@ export default function HomePage() {
             <h2 className="text-white">Simple, <span>Transparent</span> Pricing</h2>
             <p>Start free and scale as you grow. No hidden fees, cancel anytime.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto reveal stagger-children">
+          <div className="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto reveal stagger-children items-stretch pt-6">
             {[
               { name: 'Starter', price: '₹2,399', desc: 'Perfect for small gyms', features: ['Up to 100 members', '1 Branch', 'Basic analytics', 'Email support'] },
               { name: 'Professional', price: '₹6,557', desc: 'For growing fitness brands', features: ['Up to 500 members', '3 Branches', 'Advanced analytics', 'Priority support', 'Trainer portal'], popular: true },
               { name: 'Enterprise', price: '₹16,517', desc: 'For gym chains', features: ['Unlimited members', 'Unlimited branches', 'Custom integrations', 'Dedicated support', 'White-label'] },
             ].map(p => (
-              <div key={p.name} className={`premium-card text-center relative ${p.popular ? '!border-primary-500/40 ring-1 ring-primary-500/20 md:scale-[1.04]' : ''}`}>
+              <div key={p.name} className={`premium-card text-center relative flex flex-col ${p.popular ? '!border-primary-500/40 ring-1 ring-primary-500/20 md:scale-[1.04] z-10' : ''}`}>
                 {p.popular && (
-                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 to-accent-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg shadow-primary-500/30">
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-primary-500 to-accent-500 text-white text-xs font-bold px-4 py-1.5 rounded-full shadow-lg shadow-primary-500/30 z-20">
                     Most Popular
                   </span>
                 )}
-                <div className="relative z-10">
+                <div className="relative z-10 flex flex-col h-full">
                   <h3 className="text-lg font-bold text-white">{p.name}</h3>
                   <p className="text-sm text-[var(--text-tertiary)] mt-1">{p.desc}</p>
                   <p className="text-5xl font-bold text-[var(--text-primary)] mt-6 mb-1 tracking-tight">{p.price}<span className="text-base font-normal text-[var(--text-tertiary)]">/mo</span></p>
-                  <ul className="mt-6 space-y-3 text-left">
+                  <ul className="mt-6 space-y-3 text-left flex-1">
                     {p.features.map(f => (
                       <li key={f} className="flex items-center gap-2.5 text-sm text-[var(--text-secondary)]">
                         <CheckCircle size={16} className="text-neon-500 shrink-0" />{f}
                       </li>
                     ))}
                   </ul>
-                  <Link to="/pricing" className="block mt-8">
+                  <Link to="/pricing" className="block mt-auto pt-8">
                     <Button variant={p.popular ? 'primary' : 'outline'} fullWidth className="gap-2">
                       {p.popular ? 'Start Free Trial' : 'Get Started'} <ArrowRight size={16} />
                     </Button>
@@ -447,40 +309,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ━━━ CTA ━━━ */}
-      <section className="py-24 bg-[var(--bg-primary)]">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal-scale">
-          <div className="relative rounded-3xl overflow-hidden">
-            {/* BG */}
-            <div className="absolute inset-0 bg-gradient-to-br from-primary-600 via-primary-500 to-accent-600" />
-            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, white 1px, transparent 1px)', backgroundSize: '24px 24px' }} />
-            <div className="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2" />
-            <div className="absolute bottom-0 left-0 w-72 h-72 bg-white/5 rounded-full translate-y-1/2 -translate-x-1/2" />
-
-            <div className="relative px-8 py-16 lg:px-16 lg:py-20 text-center">
-              <div className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center mx-auto mb-8">
-                <Dumbbell size={32} className="text-white" />
-              </div>
-              <h2 className="text-3xl lg:text-5xl font-extrabold text-white mb-4 tracking-tight">Ready to Transform Your Gym?</h2>
-              <p className="text-white/80 mb-10 max-w-lg mx-auto text-lg leading-relaxed">
-                Join 10,000+ gyms worldwide. Start your free trial today and see the difference.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <Link to="/register">
-                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 gap-2 px-8 text-base">
-                    Start Your Free Trial <ArrowRight size={18} />
-                  </Button>
-                </Link>
-                <Link to="/contact">
-                  <Button size="lg" variant="ghost" className="text-white/80 hover:text-white hover:bg-white/5 gap-2 px-8 text-base">
-                    <Clock size={18} /> Book a Demo
-                  </Button>
-                </Link>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

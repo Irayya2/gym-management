@@ -1,0 +1,14 @@
+{
+  "name": "biceps-gym-management-platform",
+  "version": "1.0.0",
+  "description": "Biceps Gym Management Platform root package",
+  "private": true,
+  "scripts": {
+    "start": "concurrently --kill-others \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && python3 app.py",
+    "frontend": "cd frontend && npm run dev"
+  },
+  "dependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

@@ -1,5 +1,7 @@
+import { useState, useEffect } from 'react';
 import { StatCard, Card, Badge } from '@/components/ui';
 import { Activity, Calendar, Award, TrendingUp, Flame, Clock } from 'lucide-react';
+import { getStoredUser, apiFetch } from '@/utils/auth';
 
 const upcomingClasses = [
   { name: 'Morning Yoga', trainer: 'Maya J.', time: 'Today, 6:00 AM', spots: '18/25', status: 'Booked' },
@@ -16,17 +18,29 @@ const workoutSummary = [
 ];
 
 export default function MemberDashboard() {
+  const stored = getStoredUser();
+  const [user, setUser] = useState<{ name: string; email: string; role: string; created_at?: string } | null>(null);
+
+  useEffect(() => {
+    apiFetch<{ name: string; email: string; role: string; created_at?: string }>('/api/me')
+      .then(setUser)
+      .catch(() => {});
+  }, []);
+
+  const displayName = user?.name || stored?.name || 'Member';
+  const firstName = displayName.split(' ')[0];
+
   return (
     <div className="space-y-6 animate-fade-in">
       <div>
-        <h1 className="text-2xl font-bold text-[var(--text-primary)]">Welcome back, Alex! 💪</h1>
+        <h1 className="text-2xl font-bold text-[var(--text-primary)]">Welcome back, {firstName}! 💪</h1>
         <p className="text-sm text-[var(--text-secondary)]">Here's your fitness overview for this week</p>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <StatCard title="Workouts This Week" value="4" change="1 more than last week" changeType="positive" icon={<Activity size={22} className="text-primary-500" />} iconBg="bg-primary-500/10" />
         <StatCard title="Calories Burned" value="1,400" change="+12% vs last week" changeType="positive" icon={<Flame size={22} className="text-red-500" />} iconBg="bg-red-500/10" />
-        <StatCard title="Streak" value="12 days" change="Personal best!" changeType="positive" icon={<Award size={22} className="text-yellow-500" />} iconBg="bg-yellow-500/10" />
+        <StatCard title="Streak" value="12 days" change="Personal best!" changeType="positive" icon={<Award size={22} className="text-amber-500" />} iconBg="bg-amber-500/10" />
         <StatCard title="Next Class" value="6:00 AM" change="Morning Yoga" changeType="positive" icon={<Clock size={22} className="text-blue-500" />} iconBg="bg-blue-500/10" />
       </div>
 
@@ -39,11 +53,11 @@ export default function MemberDashboard() {
               <span className="text-sm opacity-80">Premium Plan</span>
               <Badge className="bg-white/20 text-white border-0">Active</Badge>
             </div>
-            <p className="text-2xl font-bold">Alex Thompson</p>
-            <p className="text-sm opacity-80 mt-1">Member since Jan 2025</p>
+            <p className="text-2xl font-bold">{displayName}</p>
+            <p className="text-sm opacity-80 mt-1">Member since {user?.created_at ? new Date(user.created_at).toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '—'}</p>
             <div className="flex justify-between mt-4 pt-3 border-t border-white/20">
-              <div><p className="text-xs opacity-60">Expires</p><p className="text-sm font-medium">Jan 5, 2027</p></div>
-              <div><p className="text-xs opacity-60">ID</p><p className="text-sm font-medium">MEM-00142</p></div>
+              <div><p className="text-xs opacity-60">Role</p><p className="text-sm font-medium">{user?.role || stored?.role || '—'}</p></div>
+              <div><p className="text-xs opacity-60">Email</p><p className="text-sm font-medium">{user?.email || stored?.email || '—'}</p></div>
             </div>
           </div>
         </Card>
@@ -99,7 +113,7 @@ export default function MemberDashboard() {
             <div className="text-primary-500 flex justify-center mb-2">{s.icon}</div>
             <p className="text-xl font-bold text-[var(--text-primary)]">{s.v}</p>
             <p className="text-sm text-[var(--text-tertiary)]">{s.l}</p>
-            <p className="text-xs text-green-500 mt-1">{s.c}</p>
+            <p className="text-xs text-emerald-500 mt-1">{s.c}</p>
           </Card>
         ))}
       </div>

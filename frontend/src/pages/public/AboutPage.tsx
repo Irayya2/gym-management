@@ -1,6 +1,7 @@
 import { useScrollReveal } from '@/hooks/useScrollReveal';
 import { Target, Heart, Users, Award, Lightbulb, TrendingUp, Clock, Zap, Globe, Shield } from 'lucide-react';
 import heroImage2 from '@/components/ui/image2.png';
+import HeroImageCarousel from '@/components/ui/HeroImageCarousel';
 
 const team = [
   { name: 'Alex Rivera', role: 'CEO & Founder', bio: 'Former gym owner with 15 years in fitness industry', gradient: 'from-primary-500 to-primary-600' },
@@ -23,20 +24,13 @@ export default function AboutPage() {
   return (
     <div ref={containerRef}>
       {/* Hero */}
-      <section className="relative py-24 lg:py-32 overflow-hidden">
-        {/* Background image */}
-        <div className="absolute inset-0">
-          <img src={heroImage2} alt="" className="w-full h-full object-cover" />
-        </div>
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="inline-flex items-center gap-2 bg-white/80 backdrop-blur-sm border border-accent-200 rounded-full px-4 py-1.5 mb-6 shadow-sm">
-            <Heart size={14} className="text-accent-500" />
-            <span className="text-sm font-medium text-accent-600">Our Story</span>
-          </div>
-          <h1 className="text-4xl lg:text-6xl font-extrabold text-dark-900 mb-6 tracking-tight">
-            Building the Future of <span className="gradient-text">Fitness Technology</span>
+      <section className="relative h-[600px] flex items-center justify-center overflow-hidden">
+        <HeroImageCarousel />
+        <div className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h1 className="text-5xl lg:text-7xl font-extrabold text-white mb-6 tracking-tight leading-[1.1]" style={{ textShadow: '0 2px 20px rgba(0,0,0,0.6), 0 1px 4px rgba(0,0,0,0.4)' }}>
+            Building the Future of <span className="text-amber-500">Fitness Technology</span>
           </h1>
-          <p className="text-lg text-dark-600 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-xl text-slate-200 font-medium tracking-wide max-w-2xl mx-auto" style={{ textShadow: '0 1px 10px rgba(0,0,0,0.5)' }}>
             We're on a mission to empower every gym owner with the tools they need to build thriving fitness communities.
           </p>
         </div>
@@ -91,7 +85,7 @@ export default function AboutPage() {
                 <div key={i} className="premium-card text-center group">
                   <div className="relative z-10">
                     <div className="w-12 h-12 rounded-xl bg-primary-500/10 flex items-center justify-center text-primary-500 mx-auto mb-3 group-hover:scale-110 transition-transform">{s.icon}</div>
-                    <p className="text-2xl font-extrabold gradient-text">{s.val}</p>
+                    <p className="text-2xl font-extrabold text-amber-500">{s.val}</p>
                     <p className="text-sm text-[var(--text-tertiary)] mt-1">{s.label}</p>
                   </div>
                 </div>
@@ -105,7 +99,7 @@ export default function AboutPage() {
       <section className="py-24 bg-[var(--bg-primary)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="section-heading reveal">
-            <h2 className="text-[var(--text-primary)]">Meet the <span className="gradient-text">Team</span></h2>
+            <h2 className="text-[var(--text-primary)]">Meet the <span className="text-amber-500">Team</span></h2>
             <p>The passionate people building the future of gym management software.</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 reveal stagger-children">
@@ -129,7 +123,7 @@ export default function AboutPage() {
       <section className="py-24 bg-[var(--bg-secondary)]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="section-heading reveal">
-            <h2 className="text-[var(--text-primary)]">Our <span className="gradient-text">Journey</span></h2>
+            <h2 className="text-[var(--text-primary)]">Our <span className="text-amber-500">Journey</span></h2>
             <p>From a simple idea to serving 10,000+ gyms worldwide.</p>
           </div>
           <div className="space-y-0 reveal">

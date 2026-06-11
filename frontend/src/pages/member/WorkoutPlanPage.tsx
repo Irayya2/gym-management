@@ -98,11 +98,11 @@ export default function WorkoutPlanPage() {
             const done = completedExercises.includes(i);
             return (
               <div key={i} className={`flex items-center gap-4 p-3 rounded-lg transition-all cursor-pointer
-                ${done ? 'bg-green-500/5 border border-green-500/20' : 'bg-[var(--bg-secondary)] hover:bg-[var(--hover-bg)]'}`}
+                ${done ? 'bg-emerald-500/5 border border-green-500/20' : 'bg-[var(--bg-secondary)] hover:bg-[var(--hover-bg)]'}`}
                 onClick={() => toggleExercise(i)}>
                 <button className="shrink-0 cursor-pointer" onClick={e => { e.stopPropagation(); toggleExercise(i); }}>
                   {done
-                    ? <CheckCircle size={22} className="text-green-500" />
+                    ? <CheckCircle size={22} className="text-emerald-500" />
                     : <Circle size={22} className="text-[var(--text-tertiary)]" />
                   }
                 </button>
@@ -126,7 +126,7 @@ export default function WorkoutPlanPage() {
         {/* Completion Summary */}
         {completedExercises.length === todayWorkout.exercises.length && (
           <div className="mt-4 p-4 bg-gradient-to-r from-green-500/10 to-accent-500/10 rounded-xl border border-green-500/20 flex items-center gap-3">
-            <Trophy size={24} className="text-yellow-500" />
+            <Trophy size={24} className="text-amber-500" />
             <div>
               <p className="font-semibold text-[var(--text-primary)]">Workout Complete! 🎉</p>
               <p className="text-sm text-[var(--text-secondary)]">Great job finishing all {todayWorkout.exercises.length} exercises.</p>

@@ -35,9 +35,9 @@ export default function EquipmentPage() {
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {[
           { l: 'Total Items', v: '46', icon: <Wrench size={20} />, c: 'text-primary-500', bg: 'bg-primary-500/10' },
-          { l: 'Working', v: '40', icon: <CheckCircle size={20} />, c: 'text-green-500', bg: 'bg-green-500/10' },
+          { l: 'Working', v: '40', icon: <CheckCircle size={20} />, c: 'text-emerald-500', bg: 'bg-emerald-500/10' },
           { l: 'Needs Repair', v: '3', icon: <AlertTriangle size={20} />, c: 'text-red-500', bg: 'bg-red-500/10' },
-          { l: 'In Maintenance', v: '3', icon: <Wrench size={20} />, c: 'text-yellow-500', bg: 'bg-yellow-500/10' },
+          { l: 'In Maintenance', v: '3', icon: <Wrench size={20} />, c: 'text-amber-500', bg: 'bg-amber-500/10' },
         ].map(s => (
           <Card key={s.l}>
             <div className="flex items-start justify-between">
